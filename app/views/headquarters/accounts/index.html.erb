@@ -1,0 +1,68 @@
+<div class="container py-1">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h6 class="text-uppercase text-muted fw-bold ls-1">Matriz / Gestão de Rede</h6>
+      <h2 class="fw-bold text-dark">Franquias Cadastradas</h2>
+    </div>
+    <%= link_to new_headquarters_account_path, class: "btn btn-dark btn-lg shadow" do %>
+      <i class="bi bi-shop-window"></i> Nova Franquia
+    <% end %>
+  </div>
+
+  <div class="card shadow border-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="bg-light">
+          <tr>
+            <th class="ps-4">Loja / Unidade</th>
+            <th>Acesso (Link)</th>
+            <th>Gerente Principal</th>
+            <th>Royalties</th>
+            <th>Status</th>
+            <th class="text-end pe-4">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @accounts.each do |account| %>
+            <tr>
+              <td class="ps-4">
+                <div class="fw-bold text-dark"><%= account.name %></div>
+                <small class="text-muted">CNPJ: <%= account.cnpj %></small>
+              </td>
+              <td>
+                <!-- Gera o link com subdomínio para teste local (lvh.me) -->
+                <% url = "http://#{account.subdomain}.lvh.me:3000" %>
+                <a href="<%= url %>" target="_blank" class="text-decoration-none fw-bold text-primary">
+                  <%= account.subdomain %>.pizzacloud.com <i class="bi bi-box-arrow-up-right small"></i>
+                </a>
+              </td>
+              <td>
+                <!-- Pega o primeiro usuário manager da conta -->
+                <% manager = account.users.find_by(role: :manager) %>
+                <% if manager %>
+                  <div><%= manager.name %></div>
+                  <small class="text-muted"><%= manager.email %></small>
+                <% else %>
+                  <span class="text-danger small">Sem gerente</span>
+                <% end %>
+              </td>
+              <td><%= account.royalty_rate %>%</td>
+              <td>
+                <% if account.active %>
+                  <span class="badge bg-success">Ativa</span>
+                <% else %>
+                  <span class="badge bg-secondary">Inativa</span>
+                <% end %>
+              </td>
+              <td class="text-end pe-4">
+                <%= link_to edit_headquarters_account_path(account), class: "btn btn-sm btn-outline-secondary" do %>
+                  <i class="bi bi-pencil"></i> Editar
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

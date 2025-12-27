@@ -1,0 +1,116 @@
+<%# app/views/headquarters/inventory/index.html.erb %>
+<div class="container py-1">
+  <div class="d-flex justify-content-between align-items-center mb-5">
+    <div>
+      <h6 class="text-uppercase text-muted fw-bold ls-1">Matriz / Logística</h6>
+      <h2 class="fw-bold"><i class="bi bi-geo-fill text-danger"></i> Monitoramento de Estoque da Rede</h2>
+    </div>
+    <div class="text-end">
+      <span class="badge bg-danger fs-6 px-3">
+        <%= @total_stores_at_risk %> Unidades com Estoque Crítico
+      </span>
+    </div>
+  </div>
+
+  <div class="container py-5">
+    <h2 class="fw-bold mb-4"><i class="bi bi-box-seam"></i> Inventário da Matriz</h2>
+
+    <div class="row g-3">
+      <% @supply_items.each do |item| %>
+        <div class="col-md-3">
+          <div class="card shadow-sm border-0 h-100">
+            <div class="card-body text-center">
+              <h6 class="fw-bold"><%= item.name %></h6>
+              <div class="display-5 fw-bold my-2 <%= item.stock_quantity.to_f < 10 ? 'text-danger' : 'text-primary' %>">
+                <%= item.stock_quantity.to_i %>
+              </div>
+              <p class="small text-muted mb-3"><%= item.unit %></p>
+              
+              <%= link_to "Ajustar Saldo", edit_headquarters_supply_item_path(item), class: "btn btn-sm btn-outline-dark w-100" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-5">
+    <!-- Card: Itens mais requisitados na rede -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header bg-white py-3 fw-bold text-primary">
+          <i class="bi bi-cart-check"></i> Maior Demanda da Rede
+        </div>
+        <div class="card-body">
+          <p class="small text-muted mb-3">Itens que mais precisam de reposição entre todas as lojas.</p>
+          <ul class="list-group list-group-flush">
+            <% @network_demand.each do |name, count| %>
+              <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                <%= name %>
+                <span class="badge bg-danger rounded-pill"><%= count %> lojas</span>
+              </li>
+            <% end %>
+            <% if @network_demand.empty? %>
+              <li class="list-group-item text-muted text-center py-4 italic">Nenhum alerta crítico no momento.</li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabela Detalhada: Onde estão os problemas? -->
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header bg-white py-3 fw-bold text-dark">
+          <i class="bi bi-exclamation-triangle-fill text-warning"></i> Alertas Ativos por Loja
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="bg-light small text-uppercase fw-bold">
+              <tr>
+                <th class="ps-4">Unidade</th>
+                <th>Insumo Crítico</th>
+                <th class="text-center">Saldo Atual</th>
+                <th class="text-center">Mínimo</th>
+                <th class="text-end pe-4">Ação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @low_stock_alerts.each do |ing| %>
+                <tr>
+                  <td class="ps-4">
+                    <span class="fw-bold"><%= ing.account.name %></span><br>
+                    <small class="text-muted"><%= ing.account.subdomain %></small>
+                  </td>
+                  <td>
+                    <span class="text-danger fw-bold"><%= ing.name %></span>
+                  </td>
+                  <td class="text-center fw-bold text-danger">
+                    <%= ing.stock_quantity %> <%= ing.unit %>
+                  </td>
+                  <td class="text-center text-muted small">
+                    <%= ing.minimum_quantity %> <%= ing.unit %>
+                  </td>
+                  <td class="text-end pe-4">
+                    <%# Link para o catálogo de suprimentos para facilitar o contato %>
+                    <%= link_to headquarters_supply_items_path, class: "btn btn-sm btn-outline-primary", title: "Ver Catálogo" do %>
+                      <i class="bi bi-truck"></i> Oferecer Reposição
+                    <% end %>
+                  </td>
+                </tr>
+              <% end %>
+              <% if @low_stock_alerts.empty? %>
+                <tr>
+                  <td colspan="5" class="text-center py-5 text-muted">
+                    <i class="bi bi-check-circle-fill text-success fs-1 d-block mb-2"></i>
+                    Toda a rede está com estoque dentro dos limites de segurança.
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

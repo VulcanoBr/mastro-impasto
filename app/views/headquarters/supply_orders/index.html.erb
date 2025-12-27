@@ -1,0 +1,89 @@
+<div class="container py-1">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h6 class="text-uppercase text-muted fw-bold ls-1">Matriz / Logística</h6>
+      <h2 class="fw-bold text-dark">Pedidos de Suprimentos (Rede)</h2>
+    </div>
+    
+    <!-- Filtros rápidos -->
+    <div class="btn-group shadow-sm mb-4">
+        <%# Filtro: Todos (Status em branco) %>
+        <%= link_to "Todos", headquarters_supply_orders_path, 
+            class: "btn btn-white border #{'active bg-dark text-white' if params[:status].blank?}" %>
+        
+        <%# Filtro: Pendentes %>
+        <%= link_to headquarters_supply_orders_path(status: 'pending'), 
+            class: "btn btn-white border #{'active bg-dark text-white' if params[:status] == 'pending'}" do %>
+            Pendentes <span class="badge bg-danger ms-1"><%= SupplyOrder.unscoped.pending.count %></span>
+        <% end %>
+
+        <%# Filtro: Aprovados (Para Enviar) %>
+        <%= link_to headquarters_supply_orders_path(status: 'approved'), 
+            class: "btn btn-white border #{'active bg-dark text-white' if params[:status] == 'approved'}" do %>
+            Para Enviar <span class="badge bg-info ms-1"><%= SupplyOrder.unscoped.approved.count %></span>
+        <% end %>
+
+        <%# Filtro: Já Enviados %>
+        <%= link_to headquarters_supply_orders_path(status: 'shipped'), 
+            class: "btn btn-white border #{'active bg-dark text-white' if params[:status] == 'shipped'}" do %>
+            Enviados
+        <% end %>
+    </div>
+  </div>
+
+  <div class="card shadow border-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="bg-light text-muted small text-uppercase">
+          <tr>
+            <th class="ps-4">ID</th>
+            <th>Loja / Unidade</th>
+            <th>Data do Pedido</th>
+            <th>Total</th>
+            <th class="text-center">Status</th>
+            <th class="text-end pe-4">Ação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @supply_orders.each do |order| %>
+            <tr>
+              <td class="ps-4 fw-bold">#<%= order.id %></td>
+              <td>
+                <div class="fw-bold"><%= order.account.name %></div>
+                <small class="text-muted"><%= order.account.subdomain %>.pizzacloud.com</small>
+              </td>
+              <td><%= l(order.created_at, format: :short) %></td>
+              <td class="fw-bold text-primary"><%= number_to_currency(order.total_cents / 100.0) %></td>
+              <td class="text-center">
+                <%# Status Badge %>
+                <% color = case order.status
+                   when 'pending' then 'bg-warning text-dark'
+                   when 'approved' then 'bg-info text-white'
+                   when 'shipped' then 'bg-primary'
+                   when 'delivered' then 'bg-success'
+                   when 'canceled' then 'bg-danger'
+                   end %>
+                <span class="badge <%= color %> rounded-pill text-uppercase" style="font-size: 0.7rem;">
+                  <%= order.status.humanize %>
+                </span>
+              </td>
+              <td class="text-end pe-4">
+                <%= link_to headquarters_supply_order_path(order), class: "btn btn-sm btn-dark px-3" do %>
+                  Gerenciar <i class="bi bi-arrow-right-short"></i>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+          
+          <% if @supply_orders.empty? %>
+            <tr>
+              <td colspan="6" class="text-center py-5 text-muted">
+                Nenhum pedido de suprimento encontrado.
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

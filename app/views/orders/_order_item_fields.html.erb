@@ -1,0 +1,63 @@
+<%# app/views/orders/_order_item_fields.html.erb %>
+<div class="nested-form-wrapper card mb-4 border-0 shadow-sm overflow-hidden">
+  <div class="card-header bg-secondary bg-opacity-10 d-flex justify-content-between align-items-center">
+    <span class="fw-bold text-secondary text-uppercase small">Configuração do Item</span>
+    <button type="button" class="btn btn-sm btn-outline-danger border-0" data-action="nested-form#remove">
+      <i class="bi bi-trash"></i> Remover
+    </button>
+  </div>
+
+  <div class="card-body bg-white">
+    <div class="row g-3">
+      <!-- Definição se é Pizza ou Produto -->
+      <div class="col-md-5">
+        <label class="form-label small fw-bold">TAMANHO (PIZZA)</label>
+        <%= f.association :size, label: false, 
+            prompt: "Se for Pizza, escolha o tamanho", 
+            collection: Size.all, 
+            input_html: { class: "form-select border-primary" } %>
+        <small class="text-muted">Deixe vazio para Bebidas/Doces</small>
+      </div>
+
+      <div class="col-md-2">
+        <label class="form-label small fw-bold">QUANTIDADE</label>
+        <%= f.input :quantity, label: false, input_html: { min: 1, value: 1, class: "form-control fw-bold text-center" } %>
+      </div>
+
+      <div class="col-md-5">
+        <label class="form-label small fw-bold">OBSERVAÇÃO DO ITEM</label>
+        <%= f.input :observation, label: false, placeholder: "Sem cebola, bem assada...", input_html: { class: "form-control" } %>
+      </div>
+    </div>
+
+    <!-- SEÇÃO DE SABORES (O "CORAÇÃO" DA PIZZA) -->
+    <div class="mt-4 p-3 bg-light rounded-3 border" 
+         data-controller="nested-form" 
+         data-nested-form-wrapper-selector-value=".nested-flavor-wrapper">
+      
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <label class="fw-bold text-primary">
+          <i class="bi bi-palette2"></i> SABORES / PRODUTOS
+        </label>
+        <button type="button" class="btn btn-sm btn-primary rounded-pill px-3" data-action="nested-form#add">
+          <i class="bi bi-plus"></i> Adicionar Sabor/Metade
+        </button>
+      </div>
+      
+      <div data-nested-form-target="target">
+        <%= f.simple_fields_for :order_item_flavors do |flavor_f| %>
+          <%= render "order_item_flavor_fields", f: flavor_f %>
+        <% end %>
+      </div>
+
+      <!-- Template para Sabores -->
+      <template data-nested-form-target="template">
+        <%= f.simple_fields_for :order_item_flavors, OrderItemFlavor.new, child_index: 'NEW_RECORD' do |flavor_f| %>
+          <%= render "order_item_flavor_fields", f: flavor_f %>
+        <% end %>
+      </template>
+    </div>
+
+    <%= f.hidden_field :_destroy %>
+  </div>
+</div>

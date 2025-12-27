@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  bundle: one
+  category: one
+  size: one
+  quantity: 1
+
+two:
+  bundle: two
+  category: two
+  size: two
+  quantity: 1

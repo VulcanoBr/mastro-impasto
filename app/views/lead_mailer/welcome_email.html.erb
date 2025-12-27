@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      .container { font-family: sans-serif; color: #333; max-width: 600px; margin: 0 auto; border: 1px solid #eee; padding: 20px; border-radius: 10px; }
+      .header { text-align: center; color: #d63384; }
+      .btn { background: #0d6efd; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block; margin-top: 20px; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="header">Mastro Impasto</h1>
+      <h2>Olá, <%= @lead.name %>!</h2>
+      <p>Recebemos com muito entusiasmo seu interesse em abrir uma unidade em <strong><%= @lead.city %></strong>.</p>
+      <p>Nossa equipe de expansão já foi notificada e fará uma análise inicial do seu perfil. Em breve, um de nossos consultores entrará em contato para agendar uma apresentação detalhada do nosso modelo de negócio.</p>
+      
+      <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; border-left: 4px solid #0d6efd;">
+        <p style="margin: 0;"><strong>Mensagem recebida:</strong></p>
+        <p style="font-style: italic; color: #666;">"<%= @lead.notes.presence || "Sem observações adicionais." %>"</p>
+      </div>
+
+      <p>Enquanto isso, sinta-se à vontade para conhecer mais sobre nossa tecnologia em nosso site.</p>
+      
+      <p>Atenciosamente,<br><strong>Equipe de Expansão Mastro Impasto</strong></p>
+    </div>
+  </body>
+</html>

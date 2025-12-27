@@ -1,0 +1,2 @@
+module Headquarters::AccountsHelper
+end

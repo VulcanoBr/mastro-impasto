@@ -1,0 +1,40 @@
+<div class="container-fluid py-1">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h3 fw-bold">Meus Pedidos de Abastecimento</h2>
+    <%= link_to new_supply_order_path, class: "btn btn-primary" do %>
+      <i class="bi bi-cart-plus"></i> Nova Compra na Matriz
+    <% end %>
+  </div>
+
+  <div class="card shadow-sm">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="bg-light">
+        <tr>
+          <th class="ps-4">#ID</th>
+          <th>Data</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th class="text-end pe-4">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @supply_orders.each do |order| %>
+          <tr>
+            <td class="ps-4 fw-bold">#<%= order.id %></td>
+            <td><%= l(order.created_at, format: :short) %></td>
+            <td class="fw-bold"><%= number_to_currency(order.total_cents.to_i / 100.0) %></td>
+            <td>
+              <% color = order.pending? ? 'bg-warning text-dark' : 'bg-success' %>
+              <span class="badge <%= color %>"><%= order.status.humanize %></span>
+            </td>
+            <td class="text-end pe-4">
+              <%= link_to supply_order_path(order), class: "btn btn-sm btn-success", title: "Ver Detalhes" do %>
+                <i class="bi bi-eye"></i>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

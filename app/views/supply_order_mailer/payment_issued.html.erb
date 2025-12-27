@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      .btn { background: #0d6efd; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block; }
+      .card { border: 1px solid #ddd; padding: 20px; border-radius: 10px; }
+    </style>
+  </head>
+  <body style="font-family: sans-serif; color: #333;">
+    <h2>Olá, <%= @manager.name %>!</h2>
+    <p>A Matriz aprovou seu pedido de suprimentos <strong>#<%= @supply_order.id %></strong>.</p>
+    
+    <div class="card">
+      <h3>Resumo da Cobrança:</h3>
+      <p><strong>Valor:</strong> <%= number_to_currency(@payment.amount) %></p>
+      <p><strong>Vencimento:</strong> <%= l(@payment.due_date) %></p>
+      <br>
+      <p>Você pode pagar utilizando o PDF em anexo ou através do botão abaixo:</p>
+      <a href="<%= supply_order_url(@supply_order) %>" class="btn">
+        Ver Pedido no Sistema
+      </a>
+    </div>
+
+    <p style="margin-top: 30px; font-size: 12px; color: #777;">
+      Mastro Impasto Headquarters - Setor Financeiro
+    </p>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<%# app/views/customers/_form.html.erb %>
+<%= simple_form_for(@customer) do |f| %>
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+      <div class="row g-3">
+        <div class="col-md-8">
+          <%= f.input :name, label: "Nome Completo", placeholder: "Ex: João da Silva" %>
+        </div>
+        <div class="col-md-4">
+          <%= f.input :phone, label: "Telefone / Celular", placeholder: "(11) 99999-9999" %>
+        </div>
+        <div class="col-md-9">
+          <%= f.input :address, label: "Endereço de Entrega", placeholder: "Rua, número, complemento..." %>
+        </div>
+        <div class="col-md-3">
+          <%= f.input :zip_code, label: "CEP" %>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer bg-light p-3 d-flex justify-content-between">
+      <%= link_to "Cancelar", customers_path, class: "btn btn-light" %>
+      <%= f.button :submit, "Salvar Cliente", class: "btn btn-primary px-4 fw-bold" %>
+    </div>
+  </div>
+<% end %>

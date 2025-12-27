@@ -1,0 +1,72 @@
+<%# app/views/orders/_form.html.erb %>
+<%= simple_form_for(@order, html: { data: { controller: 'nested-form', nested_form_wrapper_selector_value: '.nested-form-wrapper' } }) do |f| %>
+  <div class="row g-4">
+    
+    <!-- LADO ESQUERDO: LANÇAMENTO DE ITENS -->
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-white py-3">
+          <h5 class="fw-bold mb-0 text-dark">Lançamento de Itens</h5>
+        </div>
+        
+        <div class="card-body p-0">
+          <div data-nested-form-target="target" class="p-3 bg-light">
+            <%= f.simple_fields_for :order_items do |item_f| %>
+              <%= render "order_item_fields", f: item_f %>
+            <% end %>
+          </div>
+
+          <div class="p-3 text-center bg-white border-top">
+            <button type="button" class="btn btn-primary btn-lg px-5 shadow-sm rounded-pill" data-action="nested-form#add">
+              <i class="bi bi-plus-lg"></i> ADICIONAR PIZZA OU PRODUTO
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LADO DIREITO: FINALIZAÇÃO -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0 sticky-top" style="top: 20px;">
+        <div class="card-header bg-dark text-white py-3">
+          <h5 class="mb-0 fw-bold"><i class="bi bi-check2-all"></i> Fechamento</h5>
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label fw-bold small text-uppercase">Cliente Selecionado</label>
+            <%= f.association :customer, label: false, collection: Customer.all, 
+                prompt: "Selecione o cliente identificado...", 
+                input_html: { class: 'form-select-lg border-primary shadow-none', data: { customer_search_target: "select" } } %>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold small text-uppercase">Pagamento</label>
+            <%= f.input :payment_method, label: false, 
+                collection: [['Dinheiro', 'money'], ['PIX', 'pix'], ['Cartão', 'card']], 
+                include_blank: false, input_html: { class: 'form-select' } %>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold small text-uppercase">Observações do Pedido</label>
+            <%= f.input :notes, label: false, placeholder: "Troco, portão azul, sem campainha...", input_html: { rows: 2 } %>
+          </div>
+
+          <div class="d-grid gap-2 mt-4 pt-3 border-top">
+            <div class="d-flex justify-content-between h4 fw-bold text-success mb-3">
+              <span>Total Estimado:</span>
+              <span id="order-total">R$ 0,00</span>
+            </div>
+            <%= f.button :submit, "ENVIAR PARA COZINHA", class: "btn btn-success btn-lg fw-bold py-3 shadow-sm" %>
+            <%= link_to "CANCELAR", orders_path, class: "btn btn-link text-muted mt-2" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <template data-nested-form-target="template">
+    <%= f.simple_fields_for :order_items, OrderItem.new, child_index: 'NEW_RECORD' do |item_f| %>
+      <%= render "order_item_fields", f: item_f %>
+    <% end %>
+  </template>
+<% end %>

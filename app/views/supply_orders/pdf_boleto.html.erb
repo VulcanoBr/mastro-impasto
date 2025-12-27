@@ -1,0 +1,12 @@
+<div class="receipt-box">
+  <h1>BOLETO BANCÁRIO</h1>
+  <hr>
+  <p><strong>Beneficiário:</strong> MASTRO IMPASTO MATRIZ</p>
+  <p><strong>Pagador:</strong> <%= @account.name %></p>
+  <p><strong>Vencimento:</strong> <%= l(@payment.due_date) %></p>
+  <p><strong>Valor:</strong> <%= number_to_currency(@payment.amount) %></p>
+  <br>
+  <p><strong>Linha Digitável:</strong></p>
+  <p><code><%= @payment.barcode %></code></p>
+  <div class="barcode"></div>
+</div>

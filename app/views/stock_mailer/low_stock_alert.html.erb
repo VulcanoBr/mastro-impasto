@@ -1,0 +1,12 @@
+___<h2>Atenção, Gerente da unidade <%= @account.name %></h2>
+<p>O insumo <strong><%= @ingredient.name %></strong> atingiu o nível de segurança.</p>
+
+<div style="padding: 20px; border: 2px solid #dc3545; border-radius: 8px;">
+  <p><strong>Estoque Atual:</strong> <%= @ingredient.stock_quantity %> <%= @ingredient.unit %></p>
+  <p><strong>Mínimo Definido:</strong> <%= @ingredient.minimum_quantity %> <%= @ingredient.unit %></p>
+</div>
+
+<p>Recomendamos realizar um novo pedido à matriz o quanto antes.</p>
+<a href="<%= supply_orders_url %>" style="background-color: #dc3545; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block; margin-top: 15px;">
+  Fazer Pedido à Matriz
+</a>

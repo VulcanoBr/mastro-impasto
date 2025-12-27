@@ -1,0 +1,75 @@
+<div class="container py-1">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="h3 fw-bold text-gray-800">Equipe da Unidade</h2>
+      <p class="text-muted mb-0">Gerencie quem tem acesso ao sistema desta loja.</p>
+    </div>
+    <%= link_to new_user_path, class: "btn btn-primary shadow-sm" do %>
+      <i class="bi bi-person-plus-fill"></i> Novo Funcionário
+    <% end %>
+  </div>
+
+  <div class="card shadow border-0">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="bg-light">
+            <tr>
+              <th class="ps-4">Nome</th>
+              <th>E-mail (Login)</th>
+              <th>Função / Permissão</th>
+              <th>Data Cadastro</th>
+              <th class="text-end pe-4">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @users.each do |user| %>
+              <tr class="<%= 'bg-light' if user == current_user %>">
+                <td class="ps-4">
+                  <div class="fw-bold text-dark">
+                    <%= user.name %>
+                    <% if user == current_user %>
+                      <span class="badge bg-primary ms-2">Você</span>
+                    <% end %>
+                  </div>
+                </td>
+                <td><%= user.email %></td>
+                <td>
+                  <!-- Lógica visual para os cargos -->
+                  <% case user.role %>
+                  <% when 'manager', 'franchise_admin' %>
+                    <span class="badge bg-purple text-white" style="background-color: #6f42c1;">
+                      <i class="bi bi-shield-lock"></i> Gerente
+                    </span>
+                  <% when 'staff' %>
+                    <span class="badge bg-secondary">
+                      <i class="bi bi-person-badge"></i> Equipe Operacional
+                    </span>
+                  <% end %>
+                </td>
+                <td class="text-muted small">
+                  <%= l(user.created_at, format: :short) %>
+                </td>
+                <td class="text-end pe-4">
+                  <!-- Não permite excluir a si mesmo -->
+                  <% if user != current_user %>
+                    <%= link_to user_path(user), 
+                        data: { turbo_method: :delete, turbo_confirm: "Tem certeza? O acesso será revogado imediatamente." }, 
+                        class: "btn btn-sm btn-outline-danger", 
+                        title: "Remover Acesso" do %>
+                      <i class="bi bi-trash"></i>
+                    <% end %>
+                  <% else %>
+                    <button class="btn btn-sm btn-light text-muted" disabled>
+                      <i class="bi bi-lock"></i>
+                    </button>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

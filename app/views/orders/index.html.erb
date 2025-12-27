@@ -1,0 +1,58 @@
+<%# app/views/orders/index.html.erb %>
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-receipt"></i> Pedidos Recentes</h2>
+    <%= link_to new_order_path, class: "btn btn-primary btn-lg shadow-sm" do %>
+      <i class="bi bi-plus-lg"></i> Novo Pedido (PDV)
+    <% end %>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="bg-light">
+          <tr>
+            <th class="ps-4">Pedido</th>
+            <th>Cliente</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Pagamento</th>
+            <th class="text-end pe-4">Ação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @orders.each do |order| %>
+            <tr>
+              <td class="ps-4">
+                <span class="fw-bold">#<%= order.id %></span><br>
+                <small class="text-muted"><%= l(order.created_at, format: :short) %></small>
+              </td>
+              <td>
+                <div class="fw-bold"><%= order.customer.name %></div>
+                <small class="text-muted"><%= order.customer.phone %></small>
+              </td>
+              <td class="fw-bold text-success">
+                <%= number_to_currency(order.total_cents.to_i / 100.0) %>
+              </td>
+              <td>
+                <% status_class = case order.status
+                   when 'kitchen' then 'bg-warning text-dark'
+                   when 'delivery' then 'bg-info text-white'
+                   when 'completed' then 'bg-success'
+                   when 'canceled' then 'bg-danger'
+                   else 'bg-secondary' end %>
+                <span class="badge rounded-pill <%= status_class %>"><%= order.status.humanize %></span>
+              </td>
+              <td><span class="small text-uppercase"><%= order.payment_method %></span></td>
+              <td class="text-end pe-4">
+                <%= link_to order_path(order), class: "btn btn-sm btn-light border" do %>
+                  <i class="bi bi-eye"></i> Detalhes
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,101 @@
+
+
+<div class="container-fluid py-1">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold text-dark mb-0"><i class="bi bi-box-seam text-primary"></i> Gestão de Estoque</h2>
+      <p class="text-muted">Controle de insumos, bebidas e embalagens da unidade.</p>
+    </div>
+
+    <%= link_to new_ingredient_path, class: "btn btn-primary shadow-sm" do %>
+      <i class="bi bi-plus-lg"></i> Novo Item no Estoque
+    <% end %>
+  </div>
+
+  <% if @low_stock_items.any? %>
+    <div class="alert alert-danger border-0 shadow-sm mb-4">
+      <div class="d-flex align-items-center">
+        <i class="bi bi-exclamation-octagon-fill fs-2 me-3"></i>
+        <div>
+          <h5 class="alert-heading fw-bold mb-1">Itens em Nível Crítico!</h5>
+          <p class="mb-0">Os itens abaixo precisam de reposição imediata para não parar a produção.</p>
+        </div>
+      </div>
+      <div class="row g-2 mt-2">
+        <% @low_stock_items.each do |item| %>
+          <div class="col-auto">
+            <span class="badge bg-white text-danger border border-danger">
+              <%= item.name %>: <%= item.stock_quantity %> <%= item.unit %>
+            </span>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <%# Navegação por Abas %>
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-white border-0 pt-3">
+      <ul class="nav nav-pills card-header-pills" id="pills-tab" role="tablist">
+        <li class="nav-item">
+          <button class="nav-link active fw-bold" data-bs-toggle="pill" data-bs-target="#tab-todos">Todos</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link fw-bold" data-bs-toggle="pill" data-bs-target="#tab-insumos">Insumos (Cozinha)</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link fw-bold" data-bs-toggle="pill" data-bs-target="#tab-bebidas">Bebidas e Prontos</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link fw-bold" data-bs-toggle="pill" data-bs-target="#tab-embalagens">Embalagens</button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card-body bg-light">
+      <div class="tab-content" id="pills-tabContent">
+        
+        <%# ABA: TODOS %>
+        <div class="tab-pane fade show active" id="tab-todos">
+          <div class="row g-3">
+            <%= render @ingredients %>
+          </div>
+        </div>
+
+        <%# ABA: INSUMOS (Raw Materials) %>
+        <div class="tab-pane fade" id="tab-insumos">
+          <div class="row g-3">
+            <%# O Rails permite filtrar a coleção diretamente assim se for um Enum %>
+            <%= render @ingredients.select(&:raw_material?) %>
+          </div>
+        </div>
+
+        <%# ABA: BEBIDAS (Finished Goods) %>
+        <div class="tab-pane fade" id="tab-bebidas">
+          <div class="row g-3">
+            <%= render @ingredients.select(&:finished_good?) %>
+          </div>
+        </div>
+
+        <%# ABA: EMBALAGENS %>
+        <div class="tab-pane fade" id="tab-embalagens">
+          <div class="row g-3">
+            <%= render @ingredients.select(&:packaging?) %>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .nav-pills .nav-link.active { background-color: #0d6efd; }
+  .nav-pills .nav-link { color: #6c757d; }
+  .animate-pulse { animation: pulse 2s infinite; }
+  @keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+  }
+</style>

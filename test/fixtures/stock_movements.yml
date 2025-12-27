@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  ingredient: one
+  account: one
+  quantity: 9.99
+  previous_quantity: 9.99
+  new_quantity: 9.99
+  movement_type: 1
+  origin: one
+  origin_type: Origin
+  notes: MyString
+
+two:
+  ingredient: two
+  account: two
+  quantity: 9.99
+  previous_quantity: 9.99
+  new_quantity: 9.99
+  movement_type: 1
+  origin: two
+  origin_type: Origin
+  notes: MyString

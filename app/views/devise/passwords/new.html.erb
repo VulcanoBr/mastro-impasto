@@ -1,0 +1,36 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-5 col-lg-4">
+      
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <h5 class="card-title text-center mb-4 fw-bold">Recuperar Senha</h5>
+          <p class="text-muted small text-center mb-4">
+            Digite seu e-mail e enviaremos um link para você redefinir sua senha.
+          </p>
+
+          <%= simple_form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
+            <%= f.error_notification %>
+
+            <div class="form-inputs mb-3">
+              <%= f.input :email,
+                          required: true,
+                          autofocus: true,
+                          input_html: { autocomplete: "email" },
+                          label: "E-mail cadastrado" %>
+            </div>
+
+            <div class="form-actions d-grid">
+              <%= f.button :submit, "Enviar Link de Recuperação", class: "btn btn-warning text-dark fw-bold" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="text-center mt-3">
+        <%= link_to "Voltar para o Login", new_session_path(resource_name), class: "text-decoration-none" %>
+      </div>
+
+    </div>
+  </div>
+</div>

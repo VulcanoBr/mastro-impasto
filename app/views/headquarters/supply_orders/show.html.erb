@@ -1,0 +1,108 @@
+<div class="container py-1">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <%= link_to headquarters_supply_orders_path, class: "btn btn-outline-secondary" do %>
+      <i class="bi bi-arrow-left"></i> Voltar
+    <% end %>
+    <h2 class="fw-bold">Gestão de Pedido de Suprimento #<%= @supply_order.id %></h2>
+    <span class="badge bg-primary fs-5"><%= @supply_order.status.humanize.upcase %></span>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-dark text-white">Itens Solicitados por: <%= @supply_order.account.name %></div>
+        <div class="card-body p-0">
+          <table class="table align-middle mb-3">
+            <thead class="bg-light">
+              <tr>
+                <th class="ps-4">Item (Catálogo)</th>
+                <th class="text-center">Qtd Pedida</th>
+                <th class="text-center">Estoque Matriz</th>
+                <th class="text-center">Status Estoque</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @supply_order.supply_order_items.each do |item| %>
+                <% has_stock = item.supply_item.stock_quantity >= item.quantity %>
+                <tr class="<%= 'table-danger' unless has_stock %>">
+                  <td class="ps-4 fw-bold"><%= item.supply_item.name %></td>
+                  <td class="text-center"><%= item.quantity %> <%= item.supply_item.unit %></td>
+                  <td class="text-center"><%= item.supply_item.stock_quantity %></td>
+                  <td class="text-center">
+                    <% if has_stock %>
+                      <span class="text-success"><i class="bi bi-check-circle-fill"></i> Disponível</span>
+                    <% else %>
+                      <span class="text-danger fw-bold"><i class="bi bi-x-circle-fill"></i> Insuficiente</span>
+                    <% end %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+          <% if @supply_order.payment&.paid? &&  @supply_order.payment.receipt_file.present?%>
+        <div class="card border-warning mb-3">
+          <div class="card-body p-2 bg-warning bg-opacity-10">
+            <p class="small fw-bold mb-1 text-center text-dark">COMPROVANTE VALIDADO</p>
+            <%= link_to url_for(@supply_order.payment.receipt_file), target: "_blank", class: "btn btn-sm btn-outline-dark w-100 mb-2" do %>
+              <i class="bi bi-file-earmark-image"></i> ABRIR COMPROVANTE
+            <% end %>
+            
+          </div>
+        </div>
+    <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white fw-bold">Ações Administrativas</div>
+        <div class="card-body">
+          <%# PASSO 1: PENDENTE -> APROVAR %>
+          <% if @supply_order.pending? %>
+            <%= button_to "1. APROVAR PEDIDO", approve_headquarters_supply_order_path(@supply_order), method: :patch, class: "btn btn-success w-100 mb-2 py-3 fw-bold" %>
+          <% end %>
+
+          <%# PASSO 2: APROVADO -> GERAR COBRANÇA %>
+          <% if @supply_order.approved? %>
+            <%= button_to "2. GERAR COBRANÇA", generate_payment_headquarters_supply_order_path(@supply_order), method: :patch, class: "btn btn-warning w-100 mb-2 py-3 fw-bold" %>
+          <% end %>
+
+          <%# PASSO 3: AGUARDANDO PAGAMENTO -> CONFIRMAR (Simulação de Banco) %>
+          <% if @supply_order.awaiting_payment? && !@supply_order.payment&.paid? %>
+            <div class="alert alert-info text-center small mb-2">Aguardando confirmação do banco...</div>
+            <%= button_to "CONFIRMAR PAGAMENTO", confirm_payment_headquarters_supply_order_path(@supply_order), method: :patch, class: "btn btn-outline-info w-100 mb-2" %>
+          <% end %>
+
+          <% if @supply_order.payment&.processing? %>
+            <div class="card border-warning mb-3">
+              <div class="card-body p-2 bg-warning bg-opacity-10">
+                <p class="small fw-bold mb-1 text-center text-dark">HÁ UM COMPROVANTE PARA VALIDAR</p>
+                <%= link_to url_for(@supply_order.payment.receipt_file), target: "_blank", class: "btn btn-sm btn-outline-dark w-100 mb-2" do %>
+                  <i class="bi bi-file-earmark-image"></i> ABRIR COMPROVANTE
+                <% end %>
+                
+                <% if !@supply_order.payment&.paid? %>>
+                  <%= button_to confirm_payment_headquarters_supply_order_path(@supply_order), method: :patch, class: "btn btn-success btn-sm w-100 fw-bold" do %>
+                    <i class="bi bi-check-circle"></i> CONFIRMAR PAGAMENTO
+                  <% end %>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+
+          <%# PASSO 4: PAGO -> ENVIAR (BAIXA ESTOQUE AQUI) %>
+          <% if @supply_order.awaiting_payment? && @supply_order.payment&.paid? %>
+            <div class="alert alert-success text-center small mb-2">Pagamento Confirmado!</div>
+            <%= button_to "3. ENVIAR PRODUTOS (BAIXAR ESTOQUE)", ship_headquarters_supply_order_path(@supply_order), method: :patch, class: "btn btn-primary w-100 py-3 fw-bold" %>
+          <% end %>
+
+          <%# STATUS FINAL %>
+          <% if @supply_order.shipped? %>
+            <div class="alert alert-success text-center fw-bold"><i class="bi bi-box-seam"></i> Pedido Enviado / Estoque Baixado</div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

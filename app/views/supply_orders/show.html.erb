@@ -1,0 +1,203 @@
+<div class="container-fluid py-1 bg-light min-vh-100">
+  <%# CABEÇALHO PRINCIPAL %>
+  <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 rounded shadow-sm">
+    <div>
+      <h2 class="fw-bold mb-0">Pedido de Suprimento #<%= @supply_order.id %></h2>
+      <p class="text-muted mb-0 small">Realizado em <%= l(@supply_order.created_at, format: :long) %></p>
+    </div>
+    
+    <div class="text-end">
+      <%# Lógica de Cores por Status %>
+      <% status_map = {
+        'pending' => 'bg-warning text-dark',
+        'approved' => 'bg-info text-white',
+        'awaiting_payment' => 'bg-secondary text-white',
+        'paid' => 'bg-primary text-white',
+        'shipped' => 'bg-dark text-white',
+        'delivered' => 'bg-success text-white',
+        'canceled' => 'bg-danger text-white'
+      } %>
+      <span class="me-5 badge <%= status_map[@supply_order.status] %> fs-5 px-4  rounded-pill shadow-sm">
+        <i class="bi bi-info-circle me-1"></i> <%= @supply_order.status.humanize.upcase %>
+      </span>
+      <%= link_to supply_orders_path, class: "ms-5 btn btn-outline-secondary" do %>
+          <i class="bi bi-arrow-left"></i> Voltar
+        <% end %>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <%# COLUNA DA ESQUERDA: ITENS DO PEDIDO %>
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-white py-3">
+          <h5 class="fw-bold mb-0 text-dark"><i class="bi bi-list-ul me-2"></i> Itens do Pedido</h5>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="bg-light border-bottom text-muted small text-uppercase">
+                <tr>
+                  <th class="ps-4 py-3">Item (Produto Matriz)</th>
+                  <th class="text-center">Conversão para Estoque</th>
+                  <th class="text-center">Qtd. Solicitada</th>
+                  <th class="text-end pe-4">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @supply_order.supply_order_items.each do |item| %>
+                  <tr>
+                    <td class="ps-4 py-3">
+                      <div class="fw-bold text-dark"><%= item.supply_item.name %></div>
+                      <small class="text-muted"><%= item.supply_item.unit %></small>
+                    </td>
+                    <td class="text-center">
+                      <% if item.supply_item.target_ingredient_name.present? %>
+                        <div class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-2">
+                          <i class="bi bi-box-arrow-in-down me-1"></i>
+                          <%= number_with_precision(item.quantity * item.supply_item.target_quantity, precision: 2) %> <%= item.supply_item.target_unit %>
+                        </div>
+                        <div class="small text-muted mt-1" style="font-size: 0.7rem;">
+                          Ref: <%= item.supply_item.target_ingredient_name %>
+                        </div>
+                      <% else %>
+                        <span class="text-muted small italic">Sem conversão</span>
+                      <% end %>
+                    </td>
+                    <td class="text-center fw-bold text-dark">
+                      <%= item.quantity %> <span class="small text-muted"><%= item.supply_item.unit %></span>
+                    </td>
+                    <td class="text-end pe-4 fw-bold">
+                      <%= number_to_currency(item.price_cents * item.quantity / 100.0) %>
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+              <tfoot class="bg-light fw-bold border-top">
+                <tr>
+                  <td colspan="3" class="text-end py-3 ps-4 fs-5">Valor Total do Pedido:</td>
+                  <td class="text-end pe-4 py-3 fs-5 text-primary">
+                    <%= number_to_currency(@supply_order.total_cents / 100.0) %>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <%# COLUNA DA DIREITA: FINANCEIRO E RECEBIMENTO %>
+    <div class="col-lg-4">
+      
+      <%# CARD FINANCEIRO %>
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-dark text-white py-3 fw-bold">
+          <i class="bi bi-currency-dollar"></i> Financeiro
+        </div>
+        <div class="card-body">
+          <% if @supply_order.payment.present? %>
+            <div class="text-center">
+              <div class="display-6 fw-bold text-dark mb-1">
+                <%= number_to_currency(@supply_order.payment.amount) %>
+              </div>
+              
+              <% if @supply_order.payment.pending? %>
+                <div class="badge bg-warning text-dark mb-4 px-3 py-2">Aguardando Pagamento</div>
+                
+                <button type="button" class="btn btn-outline-primary w-100 mb-3" data-bs-toggle="modal" data-bs-target="#modalBoleto">
+                  <i class="bi bi-barcode"></i> Visualizar Boleto / PIX
+                </button>
+
+                <%# Upload do Comprovante %>
+                <div class="p-3 bg-light rounded border border-dashed text-start">
+                  <label class="form-label small fw-bold text-uppercase mb-2">Enviar Comprovante</label>
+                  <%= form_with(model: @supply_order.payment, url: upload_receipt_supply_order_path(@supply_order), method: :patch, local: true) do |f| %>
+                    <%= f.file_field :receipt_file, class: "form-control form-control-sm mb-2", required: true %>
+                    <%= f.submit "Enviar para Matriz", class: "btn btn-success btn-sm w-100 fw-bold" %>
+                  <% end %>
+                </div>
+
+              <% elsif @supply_order.payment.processing? %>
+                <div class="alert alert-info border-0 shadow-sm py-3 text-start">
+                  <div class="d-flex">
+                    <i class="bi bi-hourglass-split fs-4 me-3"></i>
+                    <div>
+                      <strong class="d-block">Comprovante em Análise</strong>
+                      <span class="small">Aguardando validação da Matriz.</span>
+                    </div>
+                  </div>
+                  <% if @supply_order.payment.receipt_file.attached? %>
+                    <hr>
+                    <%= link_to url_for(@supply_order.payment.receipt_file), target: "_blank", class: "btn btn-sm btn-light w-100" do %>
+                      <i class="bi bi-file-earmark-check"></i> Ver arquivo enviado
+                    <% end %>
+                  <% end %>
+                </div>
+
+              <% elsif @supply_order.payment.paid? %>
+                <div class="alert alert-success border-0 py-3 mb-0 shadow-sm">
+                  <i class="bi bi-check-circle-fill fs-4 d-block mb-2"></i>
+                  <strong class="d-block">Pagamento Confirmado</strong>
+                  <span class="small">Data: <%= l(@supply_order.payment.paid_at, format: :short) %></span>
+                </div>
+              <% end %>
+            </div>
+          <% else %>
+            <div class="text-center py-4">
+              <i class="bi bi-clock-history fs-1 text-muted d-block mb-2 opacity-50"></i>
+              <p class="text-muted small mb-0">Aguardando a Matriz gerar o faturamento deste pedido.</p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <%# CARD AÇÃO DE RECEBIMENTO (LOGÍSTICA) %>
+      <div class="card shadow-sm border-0 border-top border-4 border-success">
+        <div class="card-header bg-white py-3 fw-bold text-success">
+          <i class="bi bi-box-seam"></i> Recebimento de Mercadoria
+        </div>
+        <div class="card-body">
+          <% if @supply_order.delivered? %>
+            <div class="text-center text-success py-2">
+              <i class="bi bi-check-all display-4"></i>
+              <h5 class="fw-bold">Estoque Atualizado</h5>
+              <p class="small text-muted mb-0">Este pedido já foi integrado ao seu inventário físico.</p>
+            </div>
+          
+          <% elsif @supply_order.shipped? %>
+            <p class="small text-muted text-center mb-3">
+              A Matriz despachou seu pedido! Clique abaixo apenas quando os produtos chegarem na unidade.
+            </p>
+            <%= button_to receive_supply_order_path(@supply_order), 
+                method: :patch, 
+                class: "btn btn-success btn-lg w-100 fw-bold shadow py-3",
+                data: { turbo_confirm: "Confirmar a entrada destes itens no estoque da loja?" } do %>
+              <i class="bi bi-box-arrow-in-down"></i> CONFIRMAR RECEBIMENTO
+            <% end %>
+
+          <% elsif @supply_order.canceled? %>
+            <div class="alert alert-danger text-center mb-0">Este pedido foi cancelado.</div>
+
+          <% else %>
+            <div class="text-center py-3 text-muted">
+              <i class="bi bi-truck fs-2 d-block mb-2 opacity-25"></i>
+              <p class="small mb-0">O recebimento será liberado quando o status for <strong>Enviado (Shipped)</strong>.</p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <%# LINK VOLTAR %>
+      <div class="text-center mt-4">
+        <%= link_to supply_orders_path, class: "btn btn-link text-decoration-none text-muted small" do %>
+          <i class="bi bi-arrow-left"></i> Voltar para a lista de pedidos
+        <% end %>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<%# Renderização do Modal de Boleto %>
+<%= render 'boleto_modal', payment: @supply_order.payment if @supply_order.payment %>

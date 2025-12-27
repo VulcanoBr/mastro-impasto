@@ -1,0 +1,46 @@
+<div class="container py-1">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-person-lines-fill"></i> Candidatos a Franqueados</h2>
+    <span class="badge bg-primary"><%= @leads.novo.count %> Novos Leads</span>
+  </div>
+
+  <div class="card shadow border-0">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="bg-light">
+        <tr>
+          <th class="ps-4">Data</th>
+          <th>Interessado</th>
+          <th>Cidade</th>
+          <th>Status</th>
+          <th class="text-end pe-4">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @leads.each do |lead| %>
+          <tr>
+            <td class="ps-4 small"><%= l(lead.created_at, format: :short) %></td>
+            <td>
+              <div class="fw-bold"><%= lead.name %></div>
+              <div class="small text-muted"><%= lead.email %></div>
+            </td>
+            <td><%= lead.city %></td>
+            <td>
+              <span class="badge <%= lead.novo? ? 'bg-danger' : 'bg-secondary' %>">
+                <%= lead.status.humanize.upcase %>
+              </span>
+            </td>
+            <td class="text-end pe-4">
+              <div class="btn-group">
+                <%= button_to 'Marcar Contato', headquarters_lead_path(lead, status: :em_contato), method: :patch, 
+                    class: "me-2 btn btn-sm btn-outline-primary" if lead.novo? %>
+                <%= link_to headquarters_lead_path(lead), class: "btn btn-sm btn-light border" do %>
+                  <i class="bi bi-eye"></i> Detalhes
+                <% end %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

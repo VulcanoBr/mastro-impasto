@@ -1,0 +1,32 @@
+<%= simple_form_for(@bundle) do |f| %>
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6"><%= f.input :name, label: "Nome do Combo", placeholder: "Ex: Combo Duplo" %></div>
+        <div class="col-md-3"><%= f.input :price, label: "Preço do Combo (R$)" %></div>
+        <div class="col-md-3"><%= f.input :active, label: "Ativo" %></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-light fw-bold">Regras do Combo (O que vem dentro?)</div>
+    <div class="card-body" data-controller="nested-form">
+      <div data-nested-form-target="target">
+        <%= f.simple_fields_for :bundle_items do |bi| %>
+          <div class="nested-form-wrapper row g-2 mb-2 align-items-center">
+            <div class="col-md-4"><%= bi.association :category, label: "Categoria" %></div>
+            <div class="col-md-4"><%= bi.association :size, label: "Tamanho (se houver)" %></div>
+            <div class="col-md-2"><%= bi.input :quantity, label: "Qtd" %></div>
+            <div class="col-md-2 pt-4"><button type="button" class="btn btn-danger btn-sm" data-action="nested-form#remove">Remover</button></div>
+          </div>
+        <% end %>
+      </div>
+      <button type="button" class="btn btn-outline-primary btn-sm mt-3" data-action="nested-form#add">+ Adicionar Regra</button>
+    </div>
+  </div>
+  
+  <div class="mt-4">
+    <%= f.button :submit, "Salvar Combo", class: "btn btn-success px-5" %>
+  </div>
+<% end %>

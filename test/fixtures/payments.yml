@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  supply_order: one
+  amount_cents: 1
+  status: 1
+  payment_method: MyString
+  barcode: MyString
+  pix_code: MyText
+  due_date: 2025-12-22
+  paid_at: 2025-12-22 12:05:11
+
+two:
+  supply_order: two
+  amount_cents: 1
+  status: 1
+  payment_method: MyString
+  barcode: MyString
+  pix_code: MyText
+  due_date: 2025-12-22
+  paid_at: 2025-12-22 12:05:11

@@ -1,0 +1,43 @@
+<div class="container py-1">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold text-dark"><i class="bi bi-boxes text-primary"></i> Estoque Central (Galpão Matriz)</h2>
+      <p class="text-muted">Gerencie as quantidades disponíveis para envio às franquias.</p>
+    </div>
+    <%= link_to new_headquarters_supply_item_path, class: "btn btn-primary" do %>
+      <i class="bi bi-plus-lg"></i> Novo Item de Revenda
+    <% end %>
+  </div>
+
+  <div class="row g-3">
+    <% @supply_items.each do |item| %>
+      <div class="col-md-4 col-xl-3">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between mb-2">
+              <h6 class="fw-bold mb-0"><%= item.name %></h6>
+              <span class="badge bg-light text-dark border"><%= item.unit %></span>
+            </div>
+            
+            <div class="display-6 fw-bold mb-2 <%= 'text-danger' if item.stock_quantity.to_f <= 10 %>">
+              <%= number_with_precision(item.stock_quantity, precision: 1) %>
+            </div>
+
+            <div class="progress" style="height: 8px;">
+              <%# Lógica de cor da barra baseada no estoque %>
+              <% color = item.stock_quantity.to_f > 20 ? 'bg-success' : 'bg-warning' %>
+              <div class="progress-bar <%= color %>" style="width: <%= [item.stock_quantity.to_f, 100].min %>%"></div>
+            </div>
+            
+            <p class="small text-muted mt-2 mb-0">Preço de Revenda: <strong><%= number_to_currency(item.price) %></strong></p>
+          </div>
+          <div class="card-footer bg-white border-0 text-end pb-3">
+            <%= link_to edit_headquarters_supply_item_path(item), class: "btn btn-sm btn-outline-primary w-100" do %>
+              <i class="bi bi-pencil"></i> Repor / Editar
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

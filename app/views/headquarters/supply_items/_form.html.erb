@@ -1,0 +1,105 @@
+<%= simple_form_for([:headquarters, @supply_item]) do |f| %>
+  <div class="row g-4">
+    <!-- Coluna da Esquerda: Dados Gerais e Estoque -->
+    <div class="col-lg-7">
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white py-3 fw-bold">
+          <i class="bi bi-info-circle text-primary"></i> Informações do Produto (Matriz)
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-8 mb-3">
+              <%= f.input :name, label: "Nome do Item de Revenda", placeholder: "Ex: Fardo Coca-Cola 2L" %>
+            </div>
+            <div class="col-md-4 mb-3">
+              <%= f.input :unit, label: "Unidade de Venda", placeholder: "Ex: Pack, Fardo, Saco" %>
+            </div>
+            <div class="col-12 mb-3">
+              <%= f.input :description, label: "Descrição Técnica", input_html: { rows: 3 } %>
+            </div>
+
+            <div class="row bg-light p-1 rounded border  mb-3 ">
+                <div class="col-md-12 ">
+                    <label class="form-label fw-bold text-danger"><i class="bi bi-stack"></i> ESTOQUE NA MATRIZ</label>
+                    <%= f.input :stock_quantity, label: "Saldo Atual em Inventário", 
+                                hint: "Este é o saldo que a Matriz possui para vender às franquias",
+                                input_html: { class: "form-control-lg border-danger" } %>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <%= f.input :price, label: "Preço para o Franqueado (R$)", input_html: { class: "form-control-lg" } %>
+            </div>
+            
+            <div class="col-md-6">
+              <%= f.input :active, label: "Item disponível para pedidos?", as: :boolean %>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0 border-start border-4 border-info">
+        <div class="card-header bg-white py-3 fw-bold text-info">
+          <i class="bi bi-magic"></i> Automação de Conversão (ERP)
+        </div>
+        <div class="card-body bg-light">
+          <p class="small text-muted mb-3">Configure como este item alimenta o estoque do franqueado ao ser recebido.</p>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <%= f.input :target_ingredient_name, label: "Ingrediente Destino", placeholder: "Ex: Farinha" %>
+            </div>
+            <div class="col-md-4">
+              <%= f.input :target_quantity, label: "Qtd p/ Unidade", placeholder: "Ex: 25.0" %>
+            </div>
+            <div class="col-md-4">
+              <%= f.input :target_unit, label: "Unidade Destino", placeholder: "Ex: kg" %>
+            </div>
+          </div>
+          <div class="mt-2 small text-primary">
+            <i class="bi bi-info-circle"></i> Ex: 1 Saco vendido pela Matriz = 25kg de Farinha no estoque da Loja.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coluna da Direita: Preview e Ajuda -->
+    <div class="col-lg-5">
+      <div class="card shadow-sm border-0 bg-dark text-white h-100">
+        <div class="card-header bg-transparent border-bottom border-secondary py-3 fw-bold">
+          <i class="bi bi-eye"></i> Resumo Visual
+        </div>
+        <div class="card-body">
+          <div class="mb-4">
+            <label class="text-muted small text-uppercase fw-bold d-block">Item</label>
+            <h4 class="fw-bold"><%= f.object.name.presence || "Novo Item" %></h4>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-6">
+              <label class="text-muted small text-uppercase d-block">Estoque Atual</label>
+              <h3 class="fw-bold"><%= f.object.stock_quantity || 0 %> <small class="fs-6"><%= f.object.unit %></small></h3>
+            </div>
+            <div class="col-6">
+              <label class="text-muted small text-uppercase d-block">Preço Venda</label>
+              <h3 class="fw-bold text-success"><%= number_to_currency(f.object.price || 0) %></h3>
+            </div>
+          </div>
+
+          <div class="alert alert-secondary bg-opacity-10 border-secondary text-white small">
+            <h6 class="fw-bold"><i class="bi bi-question-circle"></i> Como funciona a reposição?</h6>
+            <p class="mb-0">
+              Sempre que você (Matriz) compra de seus fornecedores externos, você deve atualizar o campo <strong>Estoque Físico</strong> aqui. 
+              <br><br>
+              Quando você aprova e envia um pedido de uma franquia, o sistema <strong>subtrairá automaticamente</strong> desse saldo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 text-end mt-4">
+      <%= link_to "Cancelar", headquarters_supply_items_path, class: "btn btn-light me-2" %>
+      <%= f.button :submit, "Salvar Alterações na Matriz", class: "btn btn-primary px-5 fw-bold" %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,83 @@
+<%# app/views/recipes/index.html.erb %>
+<div class="container py-1">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-journal-text text-primary"></i> Fichas Técnicas</h2>
+    <div class="text-muted small">Gerencie o consumo de insumos por item</div>
+  </div>
+
+  <div class="row">
+    <!-- Receitas de Tamanhos (Massas) -->
+    <div class="col-md-6">
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-dark text-white py-3">
+          <h5 class="mb-0 small fw-bold text-uppercase">Massas e Bases (Por Tamanho)</h5>
+        </div>
+        <div class="card-body p-0">
+          <div class="accordion accordion-flush" id="accordionSizes">
+            <% @sizes.each do |size| %>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#size_<%= size.id %>">
+                    <%= size.name %>
+                  </button>
+                </h2>
+                <div id="size_<%= size.id %>" class="accordion-collapse collapse" data-bs-parent="#accordionSizes">
+                  <div class="accordion-body">
+                    <ul class="list-group list-group-flush small">
+                      <% size.recipes.each do |r| %>
+                        <li class="list-group-item d-flex justify-content-between">
+                          <%= r.ingredient.name %>
+                          <span class="fw-bold"><%= r.quantity %> <%= r.ingredient.unit %></span>
+                        </li>
+                      <% end %>
+                    </ul>
+                    <div class="text-end mt-2">
+                      <%= link_to "Editar", edit_size_path(size), class: "btn btn-sm btn-link" %>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Receitas de Produtos (Recheios) -->
+    <div class="col-md-6">
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-primary text-white py-3">
+          <h5 class="mb-0 small fw-bold text-uppercase">Recheios e Sabores (Por Produto)</h5>
+        </div>
+        <div class="card-body p-0">
+          <div class="accordion accordion-flush" id="accordionProducts">
+            <% @products.each do |product| %>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#prod_<%= product.id %>">
+                    <%= product.name %>
+                  </button>
+                </h2>
+                <div id="prod_<%= product.id %>" class="accordion-collapse collapse" data-bs-parent="#accordionProducts">
+                  <div class="accordion-body">
+                    <ul class="list-group list-group-flush small">
+                      <% product.recipes.each do |r| %>
+                        <li class="list-group-item d-flex justify-content-between">
+                          <%= r.ingredient.name %>
+                          <span class="fw-bold"><%= r.quantity %> <%= r.ingredient.unit %></span>
+                        </li>
+                      <% end %>
+                    </ul>
+                    <div class="text-end mt-2">
+                      <%= link_to "Editar", edit_product_path(product), class: "btn btn-sm btn-link" %>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

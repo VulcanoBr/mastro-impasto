@@ -1,0 +1,45 @@
+<!-- MODAL DE CONTATO (Configurado para não fechar sozinho) -->
+<div class="modal fade" id="modalContato" 
+     data-bs-backdrop="static" 
+     data-bs-keyboard="false" 
+     tabindex="-1" 
+     aria-labelledby="modalContatoLabel" 
+     aria-hidden="true">
+     
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title fw-bold" id="modalContatoLabel">Seja um Franqueado</h5>
+        <!-- O botão X continua funcionando, o que é importante para a UX -->
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4">
+        <p class="text-muted small mb-4">Preencha os dados abaixo e nossa equipe de expansão entrará em contato com você.</p>
+        
+        <%= form_with(model: Lead.new, url: leads_path, method: :post, local: true) do |f| %>
+          <div class="mb-3">
+            <%= f.label :name, "Nome Completo", class: "form-label small fw-bold" %>
+            <%= f.text_field :name, class: "form-control", placeholder: "Seu nome aqui", required: true %>
+          </div>
+          <div class="mb-3">
+            <%= f.label :email, "E-mail Corporativo", class: "form-label small fw-bold" %>
+            <%= f.email_field :email, class: "form-control", placeholder: "seu@email.com", required: true %>
+          </div>
+          <div class="mb-3">
+            <%= f.label :city, "Cidade de Interesse", class: "form-label small fw-bold" %>
+            <%= f.text_field :city, class: "form-control", placeholder: "Ex: São Paulo, RJ...", required: true %>
+          </div>
+          <div class="mb-3">
+            <%= f.label :notes, "Mensagem (Opcional)", class: "form-label small fw-bold" %>
+            <%= f.text_area :notes, class: "form-control", rows: 2 %>
+          </div>
+          <div class="d-grid gap-2">
+            <%= f.submit "Enviar Solicitação", class: "btn btn-primary fw-bold py-2" %>
+            <!-- Botão de cancelar caso o usuário desista -->
+            <button type="button" class="btn btn-light btn-sm text-muted" data-bs-dismiss="modal">Cancelar</button>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,118 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
+  <div class="container-fluid">
+    
+    <!-- Brand: Nome da Loja Atual -->
+    <a class="navbar-brand d-flex align-items-center text-primary" href="<%= tenant_root_path %>">
+      <i class="bi bi-cloud-slice me-2 fs-3"></i>
+      <div>
+        <div class="fw-bold lh-1"><%= Current.account.name %></div>
+        <small class="text-muted" style="font-size: 0.7rem;">Unidade: <%= Current.account.subdomain %></small>
+      </div>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTenant">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarTenant">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+        
+        <!-- Dashboard -->
+        <li class="nav-item">
+          <%= link_to tenant_root_path, class: "nav-link #{active_class('dashboard')}" do %>
+            Dashboard
+          <% end %>
+        </li>
+
+        <!-- OPERACIONAL -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle <%= active_class('orders') %>" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="bi bi-cart4 text-success"></i> Vendas
+          </a>
+          <ul class="dropdown-menu">
+            <li>
+              <%= link_to new_order_path, class: "dropdown-item fw-bold" do %>
+                <i class="bi bi-plus-lg me-2"></i> PDV (Novo Pedido)
+              <% end %>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li><%= link_to "Histórico de Pedidos", orders_path, class: "dropdown-item" %></li>
+            <li><%= link_to "Base de Clientes", customers_path, class: "dropdown-item" %></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <%= link_to kitchen_index_path, class: "nav-link #{active_class('kitchen')}" do %>
+            <i class="bi bi-display text-danger"></i> Cozinha (KDS)
+          <% end %>
+        </li>
+
+        <!-- GESTÃO (Apenas Gerentes) -->
+        <% if current_user.manager? || current_user.franchise_admin? %>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-box-seam text-secondary"></i> Estoque & Menu
+            </a>
+            <ul class="dropdown-menu">
+              <li><h6 class="dropdown-header">Cardápio</h6></li>
+              <li><%= link_to "Produtos", products_path, class: "dropdown-item" %></li>
+              <li><%= link_to "Categorias", categories_path, class: "dropdown-item" %></li>
+              <li><%= link_to "Tamanhos", sizes_path, class: "dropdown-item" %></li>
+              
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header">Estoque</h6></li>
+              <li><%= link_to "Ingredientes", ingredients_path, class: "dropdown-item" %></li>
+              <li><%= link_to "Fichas Técnicas", recipes_path, class: "dropdown-item" %></li>
+              
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <%= link_to supply_orders_path, class: "dropdown-item text-primary fw-bold" do %>
+                  <i class="bi bi-truck me-1"></i> Compras na Matriz
+                <% end %>
+              </li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <%= link_to reports_path, class: "nav-link #{'active' if params[:controller] == 'reports'}" do %>
+              <i class="bi bi-graph-up"></i> Relatórios
+            <% end %>
+          </li>
+          
+          <li class="nav-item">
+            <%= link_to users_path, class: "nav-link #{active_class('users')}" do %>
+              <i class="bi bi-people"></i> Equipe
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+
+      <!-- Lado Direito: Usuário -->
+      <ul class="navbar-nav ms-auto align-items-center">
+        <!-- Badge de Cargo -->
+        <li class="nav-item me-3 d-none d-lg-block">
+          <span class="badge bg-light text-dark border">
+            <%= current_user.role.humanize %>
+          </span>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle fs-5"></i>
+            <span class="d-lg-none ms-2"><%= current_user.name %></span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li class="px-3 py-1 text-muted small">Logado como <strong><%= current_user.name %></strong></li>
+            <li><hr class="dropdown-divider"></li>
+            
+            <li>
+              <%= button_to destroy_user_session_path, method: :delete, class: "dropdown-item text-danger d-flex justify-content-between align-items-center" do %>
+                Sair <i class="bi bi-box-arrow-right"></i>
+              <% end %>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,65 @@
+<%# app/views/customers/index.html.erb %>
+<div class="container-fluid py-1">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-dark">Base de Clientes</h2>
+    <%= link_to new_customer_path, class: "btn btn-primary" do %>
+      <i class="bi bi-person-plus"></i> Novo Cliente
+    <% end %>
+  </div>
+
+  <!-- Barra de Busca -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <%= form_with url: customers_path, method: :get, class: "row g-2" do |f| %>
+        <div class="col-md-10">
+          <%= f.text_field :query, value: params[:query], class: "form-control", placeholder: "Buscar por nome ou telefone..." %>
+        </div>
+        <div class="col-md-2">
+          <%= f.submit "Pesquisar", class: "btn btn-dark w-100" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="bg-light text-muted small text-uppercase">
+            <tr>
+              <th class="ps-4">Nome</th>
+              <th>Telefone</th>
+              <th>Endereço</th>
+              <th class="text-end pe-4">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @customers.each do |customer| %>
+              <tr>
+                <td class="ps-4">
+                  <span class="fw-bold text-dark"><%= customer.name %></span>
+                </td>
+                <td>
+                  <span class="badge bg-light text-dark border">
+                    <i class="bi bi-telephone me-1"></i> <%= customer.phone %>
+                  </span>
+                </td>
+                <td class="small text-muted"><%= customer.address %></td>
+                <td class="text-end pe-4">
+                  <div class="btn-group shadow-sm">
+                    <%= link_to customer_path(customer), class: "me-2 btn btn-sm btn-success border", title: "Ver Histórico" do %>
+                      <i class="bi bi-eye-fill"></i>
+                    <% end %>
+                    <%= link_to edit_customer_path(customer), class: "btn btn-sm btn-primary border", title: "Editar" do %>
+                      <i class="bi bi-pencil-fill"></i>
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

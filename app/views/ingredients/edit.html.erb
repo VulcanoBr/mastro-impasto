@@ -1,0 +1,29 @@
+<%# app/views/ingredients/edit.html.erb %>
+<div class="container py-1">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      
+      <div class="d-flex align-items-center mb-4">
+        <%= link_to ingredients_path, class: "btn btn-outline-secondary btn-sm me-3 shadow-sm" do %>
+          <i class="bi bi-arrow-left"></i>
+        <% end %>
+        <div>
+          <h2 class="fw-bold mb-0">Editar: <%= @ingredient.name %></h2>
+          <p class="text-muted mb-0 text-uppercase small fw-bold">Ajuste de Saldo e Unidade</p>
+        </div>
+      </div>
+
+      <%= render "form", ingredient: @ingredient %>
+
+      <!-- Botão de Excluir Perigoso -->
+      <div class="mt-4 text-center">
+        <%= link_to ingredient_path(@ingredient), 
+            data: { turbo_method: :delete, turbo_confirm: "Tem certeza? Isso pode afetar as fichas técnicas (receitas) vinculadas." }, 
+            class: "text-danger small text-decoration-none" do %>
+          <i class="bi bi-trash"></i> Excluir este ingrediente permanentemente
+        <% end %>
+      </div>
+      
+    </div>
+  </div>
+</div>

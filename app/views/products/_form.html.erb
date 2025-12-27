@@ -1,0 +1,83 @@
+<%# app/views/products/_form.html.erb %>
+<%= simple_form_for(@product) do |f| %>
+  <div class="row g-4">
+    <!-- Coluna da Esquerda: Dados Gerais -->
+    <div class="col-lg-7">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header bg-white py-3 fw-bold">Informações Básicas</div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-8 mb-3">
+              <%= f.input :name, label: "Nome do Produto", placeholder: "Ex: Calabresa, Coca-Cola 2L..." %>
+            </div>
+            <div class="col-md-4 mb-3">
+              <%= f.association :category, label: "Categoria", prompt: "Selecione..." %>
+            </div>
+            <div class="col-12 mb-3">
+              <%= f.input :description, label: "Descrição/Ingredientes", input_html: { rows: 4 } %>
+            </div>
+            <div class="col-md-6">
+              <%= f.input :base_price, label: "Preço Fixo (R$)", hint: "Use apenas para itens SEM tamanhos (ex: bebidas)" %>
+            </div>
+            <div class="col-md-6 pt-4">
+              <%= f.input :active, label: "Produto Ativo", as: :boolean %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mt-4">
+      <div class="card-header bg-white py-3 fw-bold text-secondary">
+        <i class="bi bi-list-check"></i> Ficha Técnica do Recheio (Ingredientes)
+      </div>
+      <div class="card-body" data-controller="nested-form" data-nested-form-wrapper-selector-value=".nested-form-wrapper">
+        <div data-nested-form-target="target">
+          <%= f.simple_fields_for :recipes do |recipe_f| %>
+            <%= render "shared/recipe_fields", f: recipe_f %>
+          <% end %>
+        </div>
+
+        <button type="button" class="btn btn-sm btn-outline-primary mt-2" data-action="nested-form#add">
+          <i class="bi bi-plus-circle"></i> Adicionar Insumo à Receita
+        </button>
+
+        <template data-nested-form-target="template">
+          <%= f.simple_fields_for :recipes, Recipe.new, child_index: 'NEW_RECORD' do |recipe_f| %>
+            <%= render "shared/recipe_fields", f: recipe_f %>
+          <% end %>
+        </template>
+      </div>
+    </div>
+
+    <!-- Coluna da Direita: Preços por Tamanho -->
+    <div class="col-lg-5">
+      <div class="card shadow-sm border-0 h-100 border-primary">
+        <div class="card-header bg-primary text-white py-3 fw-bold">Preços por Tamanho (Pizzas)</div>
+        <div class="card-body">
+          <p class="text-muted small mb-4">Se for uma pizza, preencha os preços abaixo para cada tamanho disponível.</p>
+          
+          <%= f.simple_fields_for :product_prices do |ff| %>
+            <div class="row align-items-center mb-3 pb-3 border-bottom">
+              <div class="col-6">
+                <span class="fw-bold"><%= ff.object.size.name %></span>
+                <%= ff.hidden_field :size_id %>
+              </div>
+              <div class="col-6">
+                <div class="input-group">
+                  <span class="input-group-text">R$</span>
+                  <%= ff.input :price, label: false, placeholder: "0,00", input_html: { class: "form-control" } %>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 text-end mt-4">
+      <%= link_to "Cancelar", products_path, class: "btn btn-light me-2" %>
+      <%= f.button :submit, "Salvar Produto", class: "btn btn-success px-5 fw-bold" %>
+    </div>
+  </div>
+<% end %>

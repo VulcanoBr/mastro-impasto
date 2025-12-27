@@ -1,0 +1,48 @@
+<div class="modal fade" id="modalBoleto" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-body p-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h4 class="fw-bold mb-0">BOLETO BANCÁRIO</h4>
+          <i class="bi bi-bank fs-2 text-primary"></i>
+        </div>
+
+        <div class="border p-3 mb-4 bg-light">
+          <label class="small text-muted d-block text-uppercase fw-bold">Linha Digitável para Pagamento</label>
+          <code class="fs-5 text-dark fw-bold"><%= payment.barcode %></code>
+          <button class="btn btn-sm btn-outline-primary ms-3" onclick="navigator.clipboard.writeText('<%= payment.barcode %>')">Copiar</button>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-6">
+            <label class="small text-muted text-uppercase d-block">Beneficiário</label>
+            <span class="fw-bold">MATRIZ MASTRO IMPASTO LTDA</span>
+          </div>
+          <div class="col-6 text-end">
+            <label class="small text-muted text-uppercase d-block">Vencimento</label>
+            <span class="fw-bold"><%= l(payment.due_date) %></span>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-6">
+            <label class="small text-muted text-uppercase d-block">Pagador</label>
+            <span class="fw-bold"><%= Current.account.name %></span>
+          </div>
+          <div class="col-6 text-end">
+            <label class="small text-muted text-uppercase d-block">Valor do Documento</label>
+            <span class="fw-bold fs-4 text-success"><%= number_to_currency(payment.amount) %></span>
+          </div>
+        </div>
+
+        <%# Simulação de Código de Barras (Visual) %>
+        <div class="bg-dark w-100 mb-2" style="height: 60px; background: repeating-linear-gradient(90deg, #000, #000 2px, #fff 2px, #fff 4px);"></div>
+        <p class="text-center small text-muted">Autenticação Mecânica</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Imprimir PDF</button>
+      </div>
+    </div>
+  </div>
+</div>

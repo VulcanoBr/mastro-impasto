@@ -1,0 +1,91 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+  <div class="container-fluid">
+    <!-- Brand -->
+    <a class="navbar-brand d-flex align-items-center" href="<%= headquarters_root_path %>">
+      <i class="bi bi-buildings-fill me-2 fs-4"></i>
+      <div>
+        <div class="lh-1 fw-bold">MastroImpasto</div>
+        <div style="font-size: 0.65rem;" class="text-uppercase text-white-50 ls-1">Headquarters</div>
+      </div>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHQ">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarHQ">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        
+        <!-- Dashboard Global -->
+        <li class="nav-item">
+          <%= link_to headquarters_root_path, class: "nav-link #{active_class('dashboard')}" do %>
+            <i class="bi bi-speedometer2"></i> Visão Geral
+          <% end %>
+        </li>
+
+        <!-- Gestão de Lojas -->
+        <li class="nav-item">
+          <%= link_to headquarters_accounts_path, class: "nav-link #{active_class('accounts')}" do %>
+            <i class="bi bi-shop"></i> Franquias
+          <% end %>
+        </li>
+
+        <!-- Catálogo de Venda (Supply Chain) -->
+        <li class="nav-item">
+          <%= link_to headquarters_supply_items_path, class: "nav-link #{active_class('supply_items')}" do %>
+            <i class="bi bi-box-seam"></i> Catálogo B2B
+          <% end %>
+        </li>
+            
+        <li class="nav-item">
+          <%= link_to headquarters_royalties_path, class: "nav-link" do %>
+            <i class="bi bi-bank"></i> Royalties
+          <% end %>
+        </li>
+
+        <li class="nav-item">
+          <%= link_to headquarters_supply_orders_path, class: "nav-link #{'active fw-bold' if params[:controller] == 'headquarters/supply_orders'}" do %>
+            <i class="bi bi-cart-check"></i> Pedidos das Lojas
+            <%# Badge opcional com contador de pendentes %>
+            <% pending_count = SupplyOrder.unscoped.pending.count %>
+            <% if pending_count > 0 %>
+              <span class="badge bg-danger rounded-pill"><%= pending_count %></span>
+            <% end %>
+          <% end %>
+        </li>
+
+        <li class="nav-item">
+          <%= link_to headquarters_inventory_path, class: "nav-link" do %>
+            <i class="bi bi-boxes"></i> Monitoramento de Estoque
+          <% end %>
+        </li>
+
+        <li class="nav-item">
+          <%= link_to headquarters_leads_path, class: "nav-link d-flex align-items-center #{'active fw-bold' if params[:controller] == 'headquarters/leads'}" do %>
+            <i class="bi bi-person-lines-fill me-1"></i> 
+            <span>Candidatos</span>
+            <% new_leads_count = Lead.novo.count %>
+            <% if new_leads_count > 0 %>
+              <span class="badge rounded-pill bg-danger ms-2 shadow-sm" title="Novos contatos aguardando">
+                <%= new_leads_count %>
+              </span>
+            <% end %>
+          <% end %>
+        </li>
+
+      </ul>
+
+      <!-- Lado Direito: Perfil -->
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle me-1"></i> Admin Matriz
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><%= button_to "Sair", destroy_user_session_path, method: :delete, class: "dropdown-item text-danger" %></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

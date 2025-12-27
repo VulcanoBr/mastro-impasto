@@ -1,0 +1,232 @@
+<!-- Wrapper Principal com Stimulus para Refresh Automático -->
+<div class="container-fluid py-1" data-controller="dashboard-refresh">
+  
+  <!-- Cabeçalho -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="h3 mb-0 text-gray-800 fw-bold">
+        <i class="bi bi-speedometer2"></i> Visão Geral
+      </h1>
+      <p class="text-muted small mb-0">
+        Loja: <strong><%= Current.account.name %></strong> | 
+        <%= l(Time.now, format: :long) %>
+      </p>
+    </div>
+    
+    <!-- Botão de Ação Rápida (CTA) -->
+    <%= link_to new_order_path, class: "btn btn-primary btn-lg shadow-sm" do %>
+      <i class="bi bi-plus-lg"></i> Novo Pedido
+    <% end %>
+  </div>
+
+  <!-- Linha de KPIs (Cards Coloridos) -->
+  <div class="row g-3 mb-4">
+    
+    <!-- Card 1: Faturamento -->
+    <div class="col-xl-3 col-md-6">
+      <div class="card border-0 shadow-sm h-100 border-start border-4 border-success">
+        <div class="card-body">
+          <div class="row no-gutters align-items-center">
+            <div class="col mr-2">
+              <div class="text-xs fw-bold text-success text-uppercase mb-1">
+                Faturamento (Hoje)
+              </div>
+              <div class="h4 mb-0 fw-bold text-dark">
+                <%= number_to_currency(@total_revenue / 100.0) %>
+              </div>
+            </div>
+            <div class="col-auto text-success opacity-50">
+              <i class="bi bi-currency-dollar fs-1"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: Qtde Pedidos -->
+    <div class="col-xl-3 col-md-6">
+      <div class="card border-0 shadow-sm h-100 border-start border-4 border-primary">
+        <div class="card-body">
+          <div class="row no-gutters align-items-center">
+            <div class="col mr-2">
+              <div class="text-xs fw-bold text-primary text-uppercase mb-1">
+                Pedidos (Hoje)
+              </div>
+              <div class="h4 mb-0 fw-bold text-dark">
+                <%= @orders_count %>
+              </div>
+            </div>
+            <div class="col-auto text-primary opacity-50">
+              <i class="bi bi-receipt fs-1"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Fila da Cozinha (Importante!) -->
+    <div class="col-xl-3 col-md-6">
+      <div class="card border-0 shadow-sm h-100 border-start border-4 border-warning">
+        <div class="card-body">
+          <div class="row no-gutters align-items-center">
+            <div class="col mr-2">
+              <div class="text-xs fw-bold text-warning text-uppercase mb-1">
+                Na Cozinha (Fila)
+              </div>
+              <div class="h4 mb-0 fw-bold text-dark">
+                <%= @kitchen_queue %>
+              </div>
+            </div>
+            <div class="col-auto text-warning opacity-50">
+              <i class="bi bi-fire fs-1"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4: Status do Sistema -->
+    <div class="col-xl-3 col-md-6">
+      <div class="card border-0 shadow-sm h-100 border-start border-4 border-info">
+        <div class="card-body">
+          <div class="row no-gutters align-items-center">
+            <div class="col mr-2">
+              <div class="text-xs fw-bold text-info text-uppercase mb-1">
+                Status Loja
+              </div>
+              <div class="h5 mb-0 fw-bold text-dark">
+                <span class="badge bg-success">Aberta</span>
+              </div>
+            </div>
+            <div class="col-auto text-info opacity-50">
+              <i class="bi bi-shop fs-1"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conteúdo Principal -->
+  <div class="row">
+    
+    <!-- Coluna da Esquerda: Últimos Pedidos -->
+    <div class="col-lg-8 mb-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-header py-3 bg-white d-flex flex-row align-items-center justify-content-between">
+          <h6 class="m-0 fw-bold text-primary">Últimos Pedidos</h6>
+          <%= link_to "Ver todos", orders_path, class: "btn btn-sm btn-outline-primary" %>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="bg-light">
+                <tr>
+                  <th class="ps-4">#ID</th>
+                  <th>Cliente</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Hora</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if @recent_orders.any? %>
+                  <% @recent_orders.each do |order| %>
+                    <tr>
+                      <td class="ps-4 fw-bold text-muted">#<%= order.id %></td>
+                      <td>
+                        <div class="fw-bold"><%= order.customer&.name || "Balcão" %></div>
+                        <small class="text-muted"><%= order.customer&.phone %></small>
+                      </td>
+                      <td class="text-success fw-bold">
+                        <%= number_to_currency(order.total_cents.to_i / 100.0) %>
+                      </td>
+                      <td>
+                        <% badge_class = case order.status 
+                           when 'kitchen' then 'bg-warning text-dark'
+                           when 'delivery' then 'bg-info text-white'
+                           when 'completed' then 'bg-success'
+                           when 'canceled' then 'bg-danger'
+                           else 'bg-secondary'
+                           end %>
+                        <span class="badge rounded-pill <%= badge_class %>">
+                          <%= order.status.humanize %>
+                        </span>
+                      </td>
+                      <td class="text-muted small">
+                        <%= time_ago_in_words(order.created_at) %> atrás
+                      </td>
+                    </tr>
+                  <% end %>
+                <% else %>
+                  <tr>
+                    <td colspan="5" class="text-center py-4 text-muted">
+                      Nenhum pedido registrado hoje.
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coluna da Direita: Alertas e Estoque -->
+    <div class="col-lg-4 mb-4">
+      
+      <!-- Card de Alerta de Estoque -->
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header py-3 bg-white">
+          <h6 class="m-0 fw-bold text-danger">
+            <i class="bi bi-exclamation-triangle-fill"></i> Estoque Baixo
+          </h6>
+        </div>
+        <ul class="list-group list-group-flush">
+          <% if @low_stock_ingredients.any? %>
+            <% @low_stock_ingredients.each do |item| %>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <%= item.name %>
+                <span class="badge bg-danger rounded-pill">
+                  Restam <%= item.stock_quantity.to_i %> <%= item.unit %>
+                </span>
+              </li>
+            <% end %>
+          <% else %>
+            <li class="list-group-item text-muted text-center py-3">
+              <i class="bi bi-check-circle text-success fs-4 d-block mb-1"></i>
+              Estoque Saudável
+            </li>
+          <% end %>
+        </ul>
+        <div class="card-footer bg-white text-center">
+          <%= link_to "Gerenciar Estoque", ingredients_path, class: "text-decoration-none small text-danger fw-bold" %>
+        </div>
+      </div>
+
+      <!-- Links Rápidos -->
+      <div class="card shadow-sm border-0">
+        <div class="card-header py-3 bg-white">
+          <h6 class="m-0 fw-bold text-dark">Acesso Rápido</h6>
+        </div>
+        <div class="list-group list-group-flush">
+          <%= link_to kitchen_index_path, class: "list-group-item list-group-item-action d-flex justify-content-between align-items-center" do %>
+            <div><i class="bi bi-display me-2 text-warning"></i> Tela da Cozinha (KDS)</div>
+            <i class="bi bi-chevron-right small text-muted"></i>
+          <% end %>
+          
+          <%= link_to customers_path, class: "list-group-item list-group-item-action d-flex justify-content-between align-items-center" do %>
+            <div><i class="bi bi-people me-2 text-info"></i> Base de Clientes</div>
+            <i class="bi bi-chevron-right small text-muted"></i>
+          <% end %>
+
+          <%= link_to products_path, class: "list-group-item list-group-item-action d-flex justify-content-between align-items-center" do %>
+            <div><i class="bi bi-list-ul me-2 text-secondary"></i> Cardápio</div>
+            <i class="bi bi-chevron-right small text-muted"></i>
+          <% end %>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

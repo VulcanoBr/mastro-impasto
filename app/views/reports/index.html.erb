@@ -1,0 +1,110 @@
+<%# app/views/reports/index.html.erb %>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container-fluid py-1">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-graph-up text-primary"></i> Relatórios de Desempenho</h2>
+    
+    <!-- Filtro de Data -->
+    <form class="d-flex gap-2">
+      <input type="date" name="start_date" value="<%= @start_date.to_date %>" class="form-control form-control-sm">
+      <input type="date" name="end_date" value="<%= @end_date.to_date %>" class="form-control form-control-sm">
+      <button type="submit" class="btn btn-sm btn-dark">Filtrar</button>
+    </form>
+  </div>
+
+  <!-- Cards de Resumo (KPIs) -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 bg-primary text-white">
+        <div class="card-body p-4 text-center">
+          <h6 class="text-uppercase small fw-bold opacity-75">Faturamento Total</h6>
+          <h2 class="fw-bold mb-0"><%= number_to_currency(@total_revenue) %></h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 bg-white">
+        <div class="card-body p-4 text-center">
+          <h6 class="text-uppercase small fw-bold text-muted">Total de Pedidos</h6>
+          <h2 class="fw-bold mb-0 text-dark"><%= @orders_count %></h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 bg-white">
+        <div class="card-body p-4 text-center">
+          <h6 class="text-uppercase small fw-bold text-muted">Ticket Médio</h6>
+          <h2 class="fw-bold mb-0 text-dark"><%= number_to_currency(@avg_ticket) %></h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Gráfico de Vendas -->
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header bg-white py-3 fw-bold">Evolução de Vendas (R$)</div>
+        <div class="card-body">
+          <canvas id="salesChart" style="max-height: 350px;"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ranking de Produtos -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header bg-white py-3 fw-bold text-success">🏆 Top 10 Mais Vendidos</div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 small">
+              <thead class="bg-light">
+                <tr>
+                  <th class="ps-3">Produto</th>
+                  <th class="text-center">Qtd</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @top_products.each do |tp| %>
+                  <tr>
+                    <td class="ps-3 fw-bold"><%= tp.product.name %></td>
+                    <td class="text-center">
+                      <span class="badge bg-light text-dark border"><%= tp.total_qty %></span>
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Configuração do Gráfico Chart.js
+  const ctx = document.getElementById('salesChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: <%= raw @sales_by_day.keys.map { |d| d.strftime("%d/%m") }.to_json %>,
+      datasets: [{
+        label: 'Vendas Diárias (R$)',
+        data: <%= raw @sales_by_day.values.to_json %>,
+        borderColor: '#0d6efd',
+        backgroundColor: 'rgba(13, 110, 253, 0.1)',
+        fill: true,
+        tension: 0.3
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, ticks: { callback: (v) => 'R$ ' + v } }
+      }
+    }
+  });
+</script>

@@ -1,0 +1,15 @@
+<%# app/views/sizes/new.html.erb %>
+<div class="container py-1">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="d-flex align-items-center mb-4">
+        <%= link_to sizes_path, class: "btn btn-outline-secondary me-3" do %>
+          <i class="bi bi-arrow-left"></i>
+        <% end %>
+        <h2 class="fw-bold mb-0 text-dark">Novo Tamanho</h2>
+      </div>
+
+      <%= render "form", size: @size %>
+    </div>
+  </div>
+</div>

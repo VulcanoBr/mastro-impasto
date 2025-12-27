@@ -1,0 +1,14 @@
+<div class="container py-1">
+  <div class="row justify-content-center">
+    <div class="col-12">
+      <div class="d-flex align-items-center mb-4">
+        <%= link_to product_path(@product), class: "btn btn-outline-secondary me-3" do %>
+          <i class="bi bi-arrow-left"></i>
+        <% end %>
+        <h2 class="fw-bold mb-0">Editar: <%= @product.name %></h2>
+      </div>
+
+      <%= render "form", product: @product %>
+    </div>
+  </div>
+</div>

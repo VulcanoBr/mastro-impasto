@@ -1,0 +1,149 @@
+<%# app/views/pages/demonstration.html.erb %>
+<div class="bg-light min-vh-100 pb-5">
+  <!-- Header de Navegação Rápida -->
+  <div class="bg-dark text-white py-4 mb-5 shadow">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div>
+        <h2 class="fw-bold mb-0"><i class="bi bi-display text-primary"></i> Tour Mastro Impasto</h2>
+        <p class="mb-0 opacity-75 small">Conheça o coração da nossa tecnologia para franquias</p>
+      </div>
+      <%= link_to "Voltar para Home", root_path, class: "btn btn-outline-light btn-sm" %>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="row g-4">
+      
+      <!-- LADO ESQUERDO: O FLUXO OPERACIONAL -->
+      <div class="col-lg-7">
+        
+        <!-- CARD 1: O PDV INTELIGENTE -->
+        <div class="card border-0 shadow-sm mb-4 overflow-hidden">
+          <div class="row g-0">
+            <div class="col-md-4 bg-primary text-white d-flex align-items-center justify-content-center p-4">
+              <i class="bi bi-cart4 display-1"></i>
+            </div>
+            <div class="col-md-8">
+              <div class="card-body p-4">
+                <h4 class="fw-bold">PDV de Alta Performance</h4>
+                <p class="text-muted small">Lançamento de pedidos em segundos. O sistema entende pizzas meio-a-meio e calcula a proporção exata de insumos para cada sabor.</p>
+                <ul class="list-unstyled small">
+                  <li><i class="bi bi-check-circle text-success me-2"></i> Busca de cliente por telefone</li>
+                  <li><i class="bi bi-check-circle text-success me-2"></i> Mix de produtos (Bebidas, Pizzas, Doces)</li>
+                  <li><i class="bi bi-check-circle text-success me-2"></i> Impressão térmica automatizada</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: KDS (COZINHA DIGITAL) -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h4 class="fw-bold mb-0">Cozinha Digital (KDS)</h4>
+              <span class="badge bg-danger">Tempo Real</span>
+            </div>
+            <p class="text-muted small">Adeus papel e erro de comunicação. A cozinha recebe o pedido em telas touch com cronômetros de produtividade.</p>
+            
+            <!-- Mock visual do KDS -->
+            <div class="row g-2 mt-3">
+              <div class="col-6">
+                <div class="p-3 border rounded bg-white shadow-sm border-start border-4 border-warning">
+                  <div class="d-flex justify-content-between small fw-bold">
+                    <span>#125 - Maria</span>
+                    <span class="text-warning">08:45</span>
+                  </div>
+                  <div class="small mt-2">1x Pizza Grande<br><small>Calabresa / Portuguesa</small></div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 border rounded bg-white shadow-sm border-start border-4 border-success">
+                  <div class="d-flex justify-content-between small fw-bold">
+                    <span>#126 - João</span>
+                    <span class="text-success">02:10</span>
+                  </div>
+                  <div class="small mt-2">2x Coca-Cola 2L<br><small>Bebida Gelada</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3: LOGÍSTICA B2B -->
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <h4 class="fw-bold"><i class="bi bi-truck text-primary"></i> Suprimentos e Logística</h4>
+            <p class="text-muted small">O franqueado compra da Matriz diretamente pelo painel. Ao receber a mercadoria, o estoque local é atualizado por conversão matemática.</p>
+            <div class="bg-light p-3 rounded small">
+              <strong>Simulação:</strong> Compra de 1 Fardo (50 un) de Caixas G 
+              <i class="bi bi-arrow-right"></i> Entrada automática de 50 unidades no estoque físico.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LADO DIREITO: GESTÃO E BI -->
+      <div class="col-lg-5">
+        
+        <!-- CARD 4: DASHBOARD DA MATRIZ -->
+        <div class="card border-0 shadow-sm mb-4 bg-dark text-white">
+          <div class="card-body p-4">
+            <h5 class="fw-bold text-primary mb-3">Visão do Franqueador (HQ)</h5>
+            <p class="small opacity-75">Monitore toda a sua rede de um único lugar. Ranking de faturamento e royalties automáticos.</p>
+            <hr class="opacity-25">
+            
+            <div class="mb-3">
+              <label class="small text-uppercase opacity-50">GMV (Faturamento Global)</label>
+              <h3 class="fw-bold text-success">R$ 450.800,00</h3>
+            </div>
+
+            <div class="list-group list-group-flush bg-transparent">
+              <div class="list-group-item bg-transparent text-white px-0 py-2 d-flex justify-content-between border-secondary border-opacity-25">
+                <span>1. Unidade Moema</span>
+                <span class="fw-bold">R$ 120k</span>
+              </div>
+              <div class="list-group-item bg-transparent text-white px-0 py-2 d-flex justify-content-between border-secondary border-opacity-25">
+                <span>2. Unidade Tatuapé</span>
+                <span class="fw-bold">R$ 95k</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 5: LUCRO REAL -->
+        <div class="card border-0 shadow-sm mb-4 border-top border-4 border-success">
+          <div class="card-body p-4 text-center">
+            <i class="bi bi-pie-chart display-4 text-success mb-3"></i>
+            <h4 class="fw-bold">Engenharia de Cardápio</h4>
+            <p class="text-muted small">Saiba o lucro real de cada pizza. O sistema desconta o custo de cada grama de ingrediente baseado na ficha técnica.</p>
+            <div class="badge bg-success bg-opacity-10 text-success fs-6 px-3 py-2">
+              CMV Médio: 28.5%
+            </div>
+          </div>
+        </div>
+
+        <!-- CALL TO ACTION FINAL -->
+        <div class="card border-primary border-dashed shadow-sm">
+          <div class="card-body p-4 text-center">
+            <h5 class="fw-bold">Interessado?</h5>
+            <p class="small text-muted">Junte-se às mais de <%= @total_stores %> unidades que já utilizam nossa tecnologia.</p>
+            <button type="button" class="btn btn-primary btn-lg px-5 shadow" data-bs-toggle="modal" data-bs-target="#modalContato">
+              Quero ser Franqueado
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+!-- MODAL DE CONTATO ATUALIZADO -->
+<%= render "shared/modaldemo" %>
+
+
+<style>
+  .border-dashed { border-style: dashed !important; }
+  .display-1 { font-size: 5rem; opacity: 0.8; }
+</style>

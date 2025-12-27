@@ -1,0 +1,44 @@
+<%# app/views/sizes/_form.html.erb %>
+<%= simple_form_for(@size) do |f| %>
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+      <div class="row g-3">
+        <div class="col-md-12">
+          <%= f.input :name, label: "Nome do Tamanho", placeholder: "Ex: Grande, Gigante, Broto..." %>
+        </div>
+        <div class="col-md-6">
+          <%= f.input :slices, label: "Número de Fatias", input_html: { min: 1 } %>
+        </div>
+        <div class="col-md-6">
+          <%= f.input :multiplier, label: "Multiplicador de Preço", hint: "Padrão: 1.0" %>
+        </div>
+      </div>
+    </div>
+    <div class="card shadow-sm border-0 mt-4">
+      <div class="card-header bg-white py-3 fw-bold text-secondary">
+        <i class="bi bi-list-check"></i> Ficha Técnica do Recheio (Ingredientes)
+      </div>
+      <div class="card-body" data-controller="nested-form" data-nested-form-wrapper-selector-value=".nested-form-wrapper">
+        <div data-nested-form-target="target">
+          <%= f.simple_fields_for :recipes do |recipe_f| %>
+            <%= render "shared/recipe_fields", f: recipe_f %>
+          <% end %>
+        </div>
+
+        <button type="button" class="btn btn-sm btn-outline-primary mt-2" data-action="nested-form#add">
+          <i class="bi bi-plus-circle"></i> Adicionar Insumo à Receita
+        </button>
+
+        <template data-nested-form-target="template">
+          <%= f.simple_fields_for :recipes, Recipe.new, child_index: 'NEW_RECORD' do |recipe_f| %>
+            <%= render "shared/recipe_fields", f: recipe_f %>
+          <% end %>
+        </template>
+      </div>
+    </div>
+    <div class="card-footer bg-light p-3 d-flex justify-content-between">
+      <%= link_to "Cancelar", sizes_path, class: "btn btn-light" %>
+      <%= f.button :submit, class: "btn btn-primary px-4 fw-bold" %>
+    </div>
+  </div>
+<% end %>

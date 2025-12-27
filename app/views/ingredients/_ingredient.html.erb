@@ -1,0 +1,40 @@
+<div class="col-md-4 col-xl-3">
+  <div class="card shadow-sm border-0 h-100">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-start mb-2">
+        <h6 class="fw-bold mb-0 text-dark"><%= ingredient.name %></h6>
+        <span class="badge bg-light text-muted border"><%= ingredient.unit %></span>
+      </div>
+      
+      <div class="display-6 fw-bold mb-2 <%= 'text-danger' if ingredient.stock_quantity <= 5 %>">
+        <%= number_with_precision(ingredient.stock_quantity, precision: 2) %>
+      </div>
+
+      <%# Barra de progresso visual %>
+      <% 
+        status_color = if ingredient.stock_quantity <= 5 then 'bg-danger'
+                       elsif ingredient.stock_quantity <= 15 then 'bg-warning'
+                       else 'bg-success' end
+      %>
+      <div class="progress" style="height: 6px;">
+        <div class="progress-bar <%= status_color %>" style="width: <%= [ingredient.stock_quantity * 5, 100].min %>%"></div>
+      </div>
+      
+      <% if ingredient.stock_quantity <= 5 %>
+        <small class="text-danger fw-bold mt-2 d-block animate-pulse">
+          <i class="bi bi-exclamation-triangle"></i> ESTOQUE CRÍTICO
+        </small>
+      <% end %>
+    </div>
+    
+    <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center pb-3">
+      <small class="text-muted italic" style="font-size: 0.7rem;">Ref: <%= ingredient.category.humanize %></small>
+      <%= link_to movements_ingredient_path(ingredient), class: "btn btn-sm btn-link text-decoration-none p-0" do %>
+        <i class="bi bi-clock-history"></i> Ver Extrato
+      <% end %>
+      <%= link_to edit_ingredient_path(ingredient), class: "btn btn-sm btn-outline-primary" do %>
+        <i class="bi bi-pencil"></i> Ajustar
+      <% end %>
+    </div>
+  </div>
+</div>

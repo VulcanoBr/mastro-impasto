@@ -1,0 +1,79 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      
+      <h2 class="mb-4 fw-bold">Cadastrar Nova Unidade</h2>
+
+      <!-- O form aponta para create, mas passamos @account como base -->
+      <%= simple_form_for @account, url: headquarters_accounts_path, method: :post do |f| %>
+        
+        <!-- CARD 1: DADOS DA LOJA -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold text-primary"><i class="bi bi-shop"></i> Dados da Franquia</h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-8">
+                <%= f.input :name, label: "Nome da Unidade", placeholder: "Ex: Pizza Cloud Moema" %>
+              </div>
+              <div class="col-md-4">
+                <%= f.input :subdomain, label: "Subdomínio (URL)", placeholder: "ex: moema", hint: "Apenas letras minúsculas" %>
+              </div>
+            </div>
+            
+            <div class="row">
+              <div class="col-md-6">
+                <%= f.input :cnpj, label: "CNPJ", placeholder: "00.000.000/0000-00" %>
+              </div>
+              <div class="col-md-6">
+                <%= f.input :royalty_rate, label: "Taxa de Royalties (%)", placeholder: "5.0" %>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: PRIMEIRO ACESSO (Dono da Loja) -->
+        <div class="card shadow-sm mb-4 border-warning">
+          <div class="card-header bg-warning bg-opacity-10 py-3">
+            <h5 class="mb-0 fw-bold text-dark"><i class="bi bi-person-badge"></i> Gerente Inicial / Franqueado</h5>
+          </div>
+          <div class="card-body">
+            <p class="text-muted small mb-3">Estes dados serão usados para criar o login do dono desta unidade.</p>
+
+            <!-- 
+              Truque: Usamos simple_fields_for com um objeto User novo (@user),
+              mas garantimos que o nome do parametro seja 'user' 
+            -->
+            <%= f.simple_fields_for :user, @user do |u| %>
+              <div class="row">
+                <div class="col-md-6">
+                  <!-- Name attribute manual para garantir params[:user][:name] -->
+                  <%= u.input :name, label: "Nome do Responsável", input_html: { name: "user[name]" } %>
+                </div>
+                <div class="col-md-6">
+                  <%= u.input :email, label: "E-mail de Login", input_html: { name: "user[email]" } %>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6">
+                  <%= u.input :password, label: "Senha Temporária", input_html: { name: "user[password]" } %>
+                </div>
+                <div class="col-md-6">
+                  <%= u.input :password_confirmation, label: "Confirmar Senha", input_html: { name: "user[password_confirmation]" } %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="d-grid gap-2">
+          <%= f.button :submit, "Criar Franquia e Gerar Acesso", class: "btn btn-success btn-lg fw-bold" %>
+          <%= link_to "Cancelar", headquarters_accounts_path, class: "btn btn-outline-secondary" %>
+        </div>
+
+      <% end %>
+
+    </div>
+  </div>
+</div>

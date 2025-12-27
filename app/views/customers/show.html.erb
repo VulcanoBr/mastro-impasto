@@ -1,0 +1,69 @@
+<%# app/views/customers/show.html.erb %>
+<div class="container py-1">
+  <div class="row">
+    <!-- Perfil -->
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body text-center">
+          <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+            <i class="bi bi-person fs-1"></i>
+          </div>
+          <h4 class="fw-bold"><%= @customer.name %></h4>
+          <p class="text-muted"><%= @customer.phone %></p>
+          <hr>
+          <div class="text-start">
+            <p class="small mb-1 text-muted text-uppercase fw-bold">Endereço Principal</p>
+            <p><%= @customer.full_address %></p>
+          </div>
+          <%= link_to "Editar Cadastro", edit_customer_path(@customer), class: "btn btn-sm btn-outline-primary w-100 mt-2" %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Histórico de Pedidos -->
+    <div class="col-md-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-header d-flex justify-content-between bg-white py-3">
+          <h5 class="fw-bold mb-0">Últimos Pedidos</h5>
+          <%= link_to customers_path, class: "btn btn-sm btn-outline-secondary" do %>
+            <i class="bi bi-arrow-left"></i> Voltar
+          <% end %>
+        </div>
+        <div class="card-body p-0">
+          <% if @recent_orders.any? %>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light small">
+                  <tr>
+                    <th class="ps-3">Data</th>
+                    <th>Status</th>
+                    <th>Valor</th>
+                    <th class="text-end pe-3">Ação</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% @recent_orders.each do |order| %>
+                    <tr>
+                      <td class="ps-3"><%= l(order.created_at, format: :short) %></td>
+                      <td>
+                        <span class="badge bg-secondary rounded-pill"><%= order.status %></span>
+                      </td>
+                      <td class="fw-bold text-success"><%= number_to_currency(order.total_cents / 100.0) %></td>
+                      <td class="text-end pe-3">
+                        <%= link_to order_path(order), class: "btn btn-sm btn-success", title: "Visualizar" do  %>
+                            <i class="bi bi-eye-fill"></i>
+                        <% end %>
+                      </td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+          <% else %>
+            <div class="p-4 text-center text-muted italic">Nenhum pedido realizado ainda.</div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

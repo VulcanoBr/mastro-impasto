@@ -1,0 +1,52 @@
+<%# app/views/ingredients/_form.html.erb %>
+<%= simple_form_for(@ingredient) do |f| %>
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+      <div class="row g-3">
+        <!-- Nome do Insumo -->
+        <div class="col-md-3">
+          <%= f.input :name, 
+                      label: "Nome do Ingrediente/Insumo", 
+                      placeholder: "Ex: Queijo Mussarela, Farinha de Trigo...",
+                      input_html: { class: "form-control-lg" } %>
+        </div>
+
+        <!-- Unidade de Medida -->
+        <div class="col-md-3">
+          <%= f.input :unit, 
+                      label: "Unidade", 
+                      collection: [['Quilograma (kg)', 'kg'], ['Litro (lt)', 'lt'], ['Unidade (un)', 'un'], ['Grama (g)', 'g']], 
+                      prompt: "Selecione...",
+                      input_html: { class: "form-select-lg" } %>
+        </div>
+
+        <!-- Quantidade em Estoque -->
+        <div class="col-md-3">
+          <%= f.input :stock_quantity, 
+                      label: "Saldo em Estoque", 
+                      placeholder: "0.00",
+                      input_html: { class: "form-control-lg" } %>
+        </div>
+        <div class="col-md-3">
+          <%= f.input :minimum_quantity, label: "Estoque Mínimo (Alerta)", placeholder: "Ex: 5.0" %>
+        </div>
+      </div>
+
+      <div class="alert alert-info mt-4 mb-0 d-flex align-items-center" role="alert">
+        <i class="bi bi-info-circle-fill fs-4 me-3"></i>
+        <div>
+          Este saldo será atualizado automaticamente ao <strong>finalizar pedidos</strong> na cozinha ou ao <strong>receber suprimentos</strong> da matriz.
+        </div>
+      </div>
+    </div>
+
+    <!-- Rodapé com Ações -->
+    <div class="card-footer bg-light p-3 d-flex justify-content-between align-items-center">
+      <%= link_to ingredients_path, class: "btn btn-link text-decoration-none text-muted" do %>
+        <i class="bi bi-x-circle"></i> Descartar Alterações
+      <% end %>
+      
+      <%= f.button :submit, class: "btn btn-primary px-5 fw-bold shadow-sm" %>
+    </div>
+  </div>
+<% end %>

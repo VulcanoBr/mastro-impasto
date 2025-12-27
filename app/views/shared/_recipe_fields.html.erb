@@ -1,0 +1,21 @@
+<div class="nested-form-wrapper row g-2 mb-2 align-items-center bg-light p-2 rounded border">
+  <div class="col-md-7">
+    <%= f.association :ingredient, 
+        collection: Ingredient.order(:name), 
+        label: false, 
+        prompt: "Selecione o Ingrediente",
+        input_html: { class: "form-select-sm" } %>
+  </div>
+  <div class="col-md-3">
+    <div class="input-group input-group-sm">
+      <%= f.input :quantity, label: false, placeholder: "Qtd", input_html: { step: 0.001 } %>
+      <span class="input-group-text bg-white">un/kg</span>
+    </div>
+  </div>
+  <div class="col-md-2 text-end">
+    <button type="button" class="btn btn-sm btn-outline-danger border-0" data-action="nested-form#remove">
+      <i class="bi bi-trash"></i>
+    </button>
+  </div>
+  <%= f.hidden_field :_destroy %>
+</div>

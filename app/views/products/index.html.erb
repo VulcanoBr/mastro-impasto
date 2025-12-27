@@ -1,0 +1,58 @@
+<%# app/views/products/index.html.erb %>
+<div class="container-fluid py-1">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h3 fw-bold text-dark">Cardápio de Produtos</h2>
+    <%= link_to new_product_path, class: "btn btn-primary shadow-sm" do %>
+      <i class="bi bi-plus-lg"></i> Novo Produto
+    <% end %>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="bg-light text-muted small text-uppercase">
+            <tr>
+              <th class="ps-4">Produto</th>
+              <th>Categoria</th>
+              <th>Preço Base</th>
+              <th>Status</th>
+              <th class="text-end pe-4">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @products.each do |product| %>
+              <tr>
+                <td class="ps-4">
+                  <div class="fw-bold text-dark"><%= product.name %></div>
+                  <small class="text-muted"><%= truncate(product.description, length: 50) %></small>
+                </td>
+                <td><span class="badge bg-info text-dark"><%= product.category.name %></span></td>
+                <td>
+                  <% if product.base_price_cents.present? %>
+                    <%= number_to_currency(product.base_price_cents / 100.0) %>
+                  <% else %>
+                    <span class="text-muted small">Variável por tamanho</span>
+                  <% end %>
+                </td>
+                <td>
+                  <span class="badge <%= product.active ? 'bg-success' : 'bg-danger' %> bg-opacity-10 <%= product.active ? 'text-success' : 'text-danger' %>">
+                    <%= product.active ? 'Ativo' : 'Inativo' %>
+                  </span>
+                </td>
+                <td class="text-end pe-4">
+                  <%= link_to product_path(product), class: "btn btn-sm btn-success border", title: "Ver" do %>
+                    <i class="bi bi-eye"></i>
+                  <% end %>
+                  <%= link_to edit_product_path(product), class: "btn btn-sm btn-primary border", title: "Editar" do %>
+                    <i class="bi bi-pencil"></i>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

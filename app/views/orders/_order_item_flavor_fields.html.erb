@@ -1,0 +1,18 @@
+<%# app/views/orders/_order_item_flavor_fields.html.erb %>
+<div class="nested-flavor-wrapper row g-2 mb-2 align-items-center animate__animated animate__fadeIn">
+  <div class="col-10">
+    <%= f.association :product, 
+        label: false, 
+        collection: Category.includes(:products).all, 
+        as: :grouped_select, 
+        group_method: :products, 
+        prompt: "Selecione o Sabor ou Produto...",
+        input_html: { class: "form-select shadow-none border-secondary" } %>
+  </div>
+  <div class="col-2">
+    <button type="button" class="btn btn-link text-danger p-0" data-action="nested-form#remove" title="Remover este sabor">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+  <%= f.hidden_field :_destroy %>
+</div>

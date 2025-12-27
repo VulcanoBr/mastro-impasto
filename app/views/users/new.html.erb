@@ -1,0 +1,59 @@
+<div class="container py-1">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      
+      <div class="d-flex align-items-center mb-3">
+        <%= link_to users_path, class: "btn btn-outline-secondary btn-sm me-3" do %>
+          <i class="bi bi-arrow-left"></i> Voltar
+        <% end %>
+        <h2 class="h4 fw-bold mb-0">Cadastrar Novo Membro</h2>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          
+          <!-- Alerta Informativo sobre a Senha -->
+          <div class="alert alert-warning d-flex align-items-start mb-4" role="alert">
+            <i class="bi bi-exclamation-triangle-fill flex-shrink-0 me-3 mt-1 fs-5"></i>
+            <div>
+              <strong>Atenção sobre a senha:</strong><br>
+              O novo usuário será criado com a senha provisória: <code>mudar123</code>.
+              <br>Peça para ele alterar a senha no primeiro acesso.
+            </div>
+          </div>
+
+          <%= simple_form_for @user, url: users_path do |f| %>
+            
+            <div class="mb-3">
+              <%= f.input :name, label: "Nome Completo", placeholder: "Ex: Maria Cozinheira", autofocus: true %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.input :email, label: "E-mail de Acesso", placeholder: "maria@pizzacloud.com" %>
+              <div class="form-text">Este será o login do usuário.</div>
+            </div>
+
+            <div class="mb-4">
+              <!-- Select manual para traduzir os enums -->
+              <%= f.input :role, label: "Nível de Acesso", 
+                  as: :select, 
+                  collection: [
+                    ['Operacional (Garçom/Cozinha) - Acesso limitado', 'staff'], 
+                    ['Gerente - Acesso total à loja', 'manager']
+                  ],
+                  include_blank: false,
+                  input_html: { class: "form-select" } 
+              %>
+            </div>
+
+            <div class="d-grid gap-2">
+              <%= f.button :submit, "Criar Usuário", class: "btn btn-success btn-lg fw-bold" %>
+            </div>
+
+          <% end %>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

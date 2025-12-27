@@ -1,0 +1,43 @@
+<%# app/views/categories/show.html.erb %>
+<div class="container py-1">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <%= link_to categories_path, class: "btn btn-sm btn-outline-secondary mb-2" do %>
+        <i class="bi bi-arrow-left"></i> Voltar
+      <% end %>
+      <h2 class="fw-bold text-dark">Categoria: <%= @category.name %></h2>
+    </div>
+    <% if current_user.manager? %>
+      <%= link_to edit_category_path(@category), class: "btn btn-primary" do %>
+        <i class="bi bi-pencil"></i> Editar Categoria
+      <% end %>
+    <% end %>
+  </div>
+
+  <div class="row g-4">
+    <% if @category.products.any? %>
+      <% @category.products.each do |product| %>
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+              <h5 class="fw-bold"><%= product.name %></h5>
+              <p class="text-muted small"><%= truncate(product.description, length: 80) %></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <% if product.base_price_cents.present? %>
+                  <span class="text-success fw-bold"><%= number_to_currency(product.base_price_cents / 100.0) %></span>
+                <% else %>
+                  <span class="badge bg-light text-dark border">Preço por tamanho</span>
+                <% end %>
+                <%= link_to "Ver Detalhes", product_path(product), class: "btn btn-sm btn-link text-decoration-none" %>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <div class="col-12 text-center py-5">
+        <p class="text-muted">Nenhum produto cadastrado nesta categoria.</p>
+      </div>
+    <% end %>
+  </div>
+</div>

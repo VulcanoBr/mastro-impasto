@@ -1,0 +1,47 @@
+<%# app/views/products/show.html.erb %>
+<div class="container py-1">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <%= link_to products_path, class: "btn btn-outline-secondary" do %>
+          <i class="bi bi-arrow-left"></i> Voltar
+        <% end %>
+        <% if current_user.manager? %>
+          <%= link_to edit_product_path(@product), class: "btn btn-primary" do %>
+            <i class="bi bi-pencil"></i> Editar Produto
+          <% end %>
+        <% end %>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <div class="mb-4">
+            <span class="badge bg-info text-dark mb-2"><%= @product.category.name %></span>
+            <h1 class="fw-bold"><%= @product.name %></h1>
+            <p class="lead text-muted"><%= @product.description %></p>
+          </div>
+
+          <hr>
+
+          <h5 class="fw-bold mb-3">Tabela de Preços</h5>
+          <% if @product.base_price_cents.present? %>
+            <div class="alert alert-light border p-3">
+              <strong>Preço Único:</strong> <%= number_to_currency(@product.base_price_cents / 100.0) %>
+            </div>
+          <% end %>
+
+          <% if @product_prices.any? %>
+            <div class="list-group">
+              <% @product_prices.each do |pp| %>
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                  <span><%= pp.size.name %> (<%= pp.size.slices %> fatias)</span>
+                  <strong class="text-success fs-5"><%= number_to_currency(pp.price_cents / 100.0) %></strong>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

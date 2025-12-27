@@ -1,0 +1,25 @@
+<%# app/views/sizes/show.html.erb %>
+<div class="container py-1">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm border-0 p-4 text-center">
+        <h2 class="fw-bold"><%= @size.name %></h2>
+        <hr>
+        <div class="row py-3">
+          <div class="col-6 border-end">
+            <h4 class="fw-bold mb-0"><%= @size.slices %></h4>
+            <span class="text-muted small">Fatias</span>
+          </div>
+          <div class="col-6">
+            <h4 class="fw-bold mb-0"><%= @size.multiplier %></h4>
+            <span class="text-muted small">Multiplicador</span>
+          </div>
+        </div>
+        <div class="mt-4">
+          <%= link_to "Voltar", sizes_path, class: "btn btn-light" %>
+          <%= link_to "Editar", edit_size_path(@size), class: "btn btn-primary" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
